@@ -1,0 +1,387 @@
+{
+ "analysis": {
+  "generated_at": 1797204744,
+  "pagerank": {
+   "iterations": 100,
+   "auc_as_bot_score": 0.8144884014885504,
+   "ap_as_bot_score": 0.18545630395911059,
+   "top_editors": [
+    {
+     "name": "SchlurcherBot",
+     "pr": 750.1332168458517,
+     "bot": 1
+    },
+    {
+     "name": "CollationBot",
+     "pr": 266.0122374719943,
+     "bot": 1
+    },
+    {
+     "name": "TreskBot",
+     "pr": 166.82308361303708,
+     "bot": 1
+    },
+    {
+     "name": "Printstream",
+     "pr": 142.8372605716099,
+     "bot": 0
+    },
+    {
+     "name": "InternetArchiveBot",
+     "pr": 128.14202726567044,
+     "bot": 1
+    },
+    {
+     "name": "Rkieferbot",
+     "pr": 103.42886477579083,
+     "bot": 1
+    },
+    {
+     "name": "Nurbot",
+     "pr": 101.27155983642986,
+     "bot": 1
+    },
+    {
+     "name": "Tegebot",
+     "pr": 97.30526117320304,
+     "bot": 1
+    },
+    {
+     "name": "Gzen92Bot",
+     "pr": 86.39765620105443,
+     "bot": 1
+    },
+    {
+     "name": "ListeriaBot",
+     "pr": 74.35665593913652,
+     "bot": 1
+    }
+   ],
+   "top_pages": [
+    {
+     "key": "enwiki|Hammer",
+     "pr": 0.14618065263588337
+    },
+    {
+     "key": "enwiki|Wikipedia:Administrator intervention against vandalism",
+     "pr": 0.11282014809623037
+    },
+    {
+     "key": "enwiki|Wikipedia:Articles for deletion/2011 Jupiter incident",
+     "pr": 0.10385562401942458
+    },
+    {
+     "key": "enwiki|Wikipedia:Teahouse",
+     "pr": 0.10382900875302704
+    },
+    {
+     "key": "enwiki|Wikipedia:Administrators' noticeboard/Incidents",
+     "pr": 0.10019214499995723
+    },
+    {
+     "key": "enwiki|Wikipedia:Requests for page protection/Increase",
+     "pr": 0.09852514227924107
+    },
+    {
+     "key": "commonswiki|Commons:Deletion requests/2026/11/29",
+     "pr": 0.09331650202978604
+    },
+    {
+     "key": "commonswiki|Commons:Deletion requests/2026/11/30",
+     "pr": 0.0877971458963168
+    },
+    {
+     "key": "enwiki|2011 Jupiter incident",
+     "pr": 0.08629840059012786
+    },
+    {
+     "key": "commonswiki|Commons:Quality images candidates/candidate list",
+     "pr": 0.083539735017139
+    }
+   ],
+   "bot_share_top100": 0.57
+  },
+  "communities": [
+   {
+    "method": "Louvain",
+    "communities": 2198,
+    "modularity": 0.8037700462510097,
+    "largest": 6473,
+    "size_ge5": 117,
+    "bot_majority_communities": 0,
+    "bots_in_bot_majority": 0,
+    "bots_in_graph": 412,
+    "top": [
+     {
+      "size": 6473,
+      "bot_share": 0.012089462018940157,
+      "top_wiki": "enwiki"
+     },
+     {
+      "size": 3957,
+      "bot_share": 0.006389776357827476,
+      "top_wiki": "enwiki"
+     },
+     {
+      "size": 2823,
+      "bot_share": 0.010473815461346634,
+      "top_wiki": "dewiki"
+     },
+     {
+      "size": 2671,
+      "bot_share": 0.005030743432084964,
+      "top_wiki": "enwiki"
+     },
+     {
+      "size": 2347,
+      "bot_share": 0.010318949343339587,
+      "top_wiki": "eswiki"
+     },
+     {
+      "size": 2198,
+      "bot_share": 0.00732421875,
+      "top_wiki": "commonswiki"
+     },
+     {
+      "size": 2177,
+      "bot_share": 0.014553014553014554,
+      "top_wiki": "frwiki"
+     },
+     {
+      "size": 2133,
+      "bot_share": 0.0022641509433962265,
+      "top_wiki": "enwiki"
+     }
+    ]
+   },
+   {
+    "method": "Leiden",
+    "communities": 2217,
+    "modularity": 0.8083553867757093,
+    "largest": 7478,
+    "size_ge5": 121,
+    "bot_majority_communities": 0,
+    "bots_in_bot_majority": 0,
+    "bots_in_graph": 412,
+    "top": [
+     {
+      "size": 7478,
+      "bot_share": 0.010745111854852916,
+      "top_wiki": "enwiki"
+     },
+     {
+      "size": 4026,
+      "bot_share": 0.004455760661998727,
+      "top_wiki": "enwiki"
+     },
+     {
+      "size": 2795,
+      "bot_share": 0.011692933401118455,
+      "top_wiki": "dewiki"
+     },
+     {
+      "size": 2378,
+      "bot_share": 0.008256880733944955,
+      "top_wiki": "eswiki"
+     },
+     {
+      "size": 2189,
+      "bot_share": 0.005416384563303994,
+      "top_wiki": "enwiki"
+     },
+     {
+      "size": 2150,
+      "bot_share": 0.007503751875937969,
+      "top_wiki": "commonswiki"
+     },
+     {
+      "size": 2092,
+      "bot_share": 0.012711864406779662,
+      "top_wiki": "frwiki"
+     },
+     {
+      "size": 1807,
+      "bot_share": 0.040170940170940174,
+      "top_wiki": "trwiki"
+     }
+    ]
+   }
+  ],
+  "coedit": {
+   "nodes": 45781,
+   "edges": 124335
+  },
+  "homophily_per_wiki": [
+   {
+    "wiki": "Wikipedia",
+    "editors": 25197,
+    "bots": 316,
+    "h_bot": 0.1434187034020187,
+    "h_human": 0.14391768676742284
+   },
+   {
+    "wiki": "Wikidata",
+    "editors": 1381,
+    "bots": 41,
+    "h_bot": 0.14742733847397968,
+    "h_human": 0.329730767204633
+   },
+   {
+    "wiki": "Commons",
+    "editors": 2360,
+    "bots": 28,
+    "h_bot": 0.17198347091077162,
+    "h_human": 0.5061802475504544
+   },
+   {
+    "wiki": "Lainnya",
+    "editors": 891,
+    "bots": 27,
+    "h_bot": 0.08969206134238814,
+    "h_human": 0.17371130593286252
+   }
+  ]
+ },
+ "temporal": {
+  "window": {
+   "from": 1797033540,
+   "to": 1797206700,
+   "edits": 3595904
+  },
+  "counts": {
+   "editors": 66666,
+   "pages": 2885720,
+   "edges": 3002448,
+   "registered": 43907,
+   "new_accounts": 23780,
+   "bots": 554,
+   "new_bots": 75
+  },
+  "models": {
+   "mlp": {
+    "semua": {
+     "n": 43907,
+     "bots": 554,
+     "roc_auc": 0.9632583232219822,
+     "pr_auc": 0.6477847808079853,
+     "f1": 0.6340468909276249,
+     "precision": 0.7283372365339579,
+     "recall": 0.5613718411552346
+    },
+    "lama": {
+     "n": 20127,
+     "bots": 479,
+     "roc_auc": 0.9663335136821418,
+     "pr_auc": 0.7135870645992831,
+     "f1": 0.6705882352941176,
+     "precision": 0.7681940700808625,
+     "recall": 0.5949895615866388
+    },
+    "baru": {
+     "n": 23780,
+     "bots": 75,
+     "roc_auc": 0.9101359769387611,
+     "pr_auc": 0.3143855628550072,
+     "f1": 0.3969465648854962,
+     "precision": 0.4642857142857143,
+     "recall": 0.3466666666666667
+    },
+    "threshold": 0.81,
+    "seconds": 0.1
+   },
+   "sign": {
+    "semua": {
+     "n": 43907,
+     "bots": 554,
+     "roc_auc": 0.9664272335385248,
+     "pr_auc": 0.6443726191689274,
+     "f1": 0.6330472103004292,
+     "precision": 0.7804232804232805,
+     "recall": 0.5324909747292419
+    },
+    "lama": {
+     "n": 20127,
+     "bots": 479,
+     "roc_auc": 0.9638464745703932,
+     "pr_auc": 0.7003472303191668,
+     "f1": 0.6658476658476659,
+     "precision": 0.808955223880597,
+     "recall": 0.5657620041753654
+    },
+    "baru": {
+     "n": 23780,
+     "bots": 75,
+     "roc_auc": 0.942660198270407,
+     "pr_auc": 0.3324879776093233,
+     "f1": 0.4067796610169492,
+     "precision": 0.5581395348837209,
+     "recall": 0.32
+    },
+    "threshold": 0.86,
+    "seconds": 0.4
+   },
+   "sage": {
+    "semua": {
+     "n": 43907,
+     "bots": 554,
+     "roc_auc": 0.9732452444590338,
+     "pr_auc": 0.6500935066968754,
+     "f1": 0.6466552315608919,
+     "precision": 0.6160130718954249,
+     "recall": 0.6805054151624549
+    },
+    "lama": {
+     "n": 20127,
+     "bots": 479,
+     "roc_auc": 0.9745585987705113,
+     "pr_auc": 0.7112091843748309,
+     "f1": 0.6921529175050302,
+     "precision": 0.6679611650485436,
+     "recall": 0.7181628392484343
+    },
+    "baru": {
+     "n": 23780,
+     "bots": 75,
+     "roc_auc": 0.9383994937776841,
+     "pr_auc": 0.3233162131812866,
+     "f1": 0.38372093023255816,
+     "precision": 0.3402061855670103,
+     "recall": 0.44
+    },
+    "threshold": 0.5800000000000001,
+    "seconds": 1.9
+   },
+   "gat": {
+    "semua": {
+     "n": 43907,
+     "bots": 554,
+     "roc_auc": 0.9572987882783439,
+     "pr_auc": 0.5746677918072978,
+     "f1": 0.5789473684210527,
+     "precision": 0.6039215686274509,
+     "recall": 0.555956678700361
+    },
+    "lama": {
+     "n": 20127,
+     "bots": 479,
+     "roc_auc": 0.9601904797929998,
+     "pr_auc": 0.652730538553516,
+     "f1": 0.6390134529147982,
+     "precision": 0.6900726392251816,
+     "recall": 0.5949895615866388
+    },
+    "baru": {
+     "n": 23780,
+     "bots": 75,
+     "roc_auc": 0.9039516276453631,
+     "pr_auc": 0.24488087020695298,
+     "f1": 0.26744186046511625,
+     "precision": 0.23711340206185566,
+     "recall": 0.30666666666666664
+    },
+    "threshold": 0.48000000000000004,
+    "seconds": 1.3
+   }
+  }
+ }
+}

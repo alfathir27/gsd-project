@@ -1,0 +1,9 @@
+graph T { graph [rankdir=LR, dpi=240, pad=0.15, nodesep=0.32, ranksep=1.5, bgcolor="transparent"];
+ node [fontname="URW Gothic", fontsize=14, style=filled, penwidth=0, fontcolor="white"];
+ edge [color="#93A8C9", penwidth=2.2];
+ subgraph cluster_e { label="Editor (U)"; fontname="URW Gothic"; fontsize=13; fontcolor="#0B1B3F"; color="#BFD3F2"; style="rounded";
+   e1 [shape=circle, fillcolor="#FF7A45", label="e1\nbot"]; e2 [shape=circle, fillcolor="#2563EB", label="e2"]; e3 [shape=circle, fillcolor="#2563EB", label="e3"]; }
+ subgraph cluster_p { label="Page (V)"; fontname="URW Gothic"; fontsize=13; fontcolor="#0B1B3F"; color="#BFD3F2"; style="rounded";
+   node [shape=box, style="rounded,filled", fillcolor="#93C5FD", fontcolor="#0B1B3F"]; p1; p2; p3; p4; }
+ e1 -- p1; e1 -- p2; e1 -- p3; e2 -- p2; e2 -- p4; e3 -- p4;
+}

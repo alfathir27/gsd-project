@@ -1,0 +1,592 @@
+{
+ "generated_at": 1796123094,
+ "window": {
+  "from": 1795910580,
+  "to": 1796121180,
+  "edits": 3584541
+ },
+ "counts": {
+  "editors": 80468,
+  "pages": 2729343,
+  "wikis": 635,
+  "edges": 2879537,
+  "registered": 51740,
+  "bots": 574
+ },
+ "density": 1.3111166681733647e-05,
+ "pages_deg1": 0.9592799439278976,
+ "components": 38628,
+ "giant": 0.877130525860992,
+ "median_degree": {
+  "bot": 35.0,
+  "human": 2.0
+ },
+ "degree_hist": {
+  "labels": [
+   "1",
+   "2-5",
+   "6-20",
+   "21-100",
+   "101-1k",
+   ">1k"
+  ],
+  "bot": [
+   10.5,
+   17.2,
+   16.2,
+   19.7,
+   20.6,
+   15.9
+  ],
+  "human": [
+   42.6,
+   30.9,
+   15.8,
+   8.1,
+   2.4,
+   0.2
+  ]
+ },
+ "homophily": {
+  "bot": 0.15276760240177442,
+  "human": 0.19903063313318875,
+  "base": 0.011093931194433707
+ },
+ "top_pages": [
+  {
+   "key": "enwiki|Hammer",
+   "degree": 118
+  },
+  {
+   "key": "enwiki|Wikipedia:Administrator intervention against vandalism",
+   "degree": 112
+  },
+  {
+   "key": "enwiki|Wikipedia:Administrators' noticeboard/Incidents",
+   "degree": 99
+  },
+  {
+   "key": "enwiki|Wikipedia:Articles for deletion/2011 Jupiter incident",
+   "degree": 96
+  },
+  {
+   "key": "enwiki|Wikipedia:Requests for page protection/Increase",
+   "degree": 96
+  },
+  {
+   "key": "enwiki|Wikipedia:Teahouse",
+   "degree": 90
+  },
+  {
+   "key": "commonswiki|Commons:Deletion requests/2026/11/29",
+   "degree": 84
+  },
+  {
+   "key": "enwiki|2011 Jupiter incident",
+   "degree": 80
+  },
+  {
+   "key": "commonswiki|Commons:Deletion requests/2026/11/30",
+   "degree": 78
+  },
+  {
+   "key": "commonswiki|Commons:Quality images candidates/candidate list",
+   "degree": 76
+  }
+ ],
+ "models": {
+  "mlp": {
+   "roc_auc_mean": 0.9488286164892143,
+   "roc_auc_std": 0.00758715017038822,
+   "pr_auc_mean": 0.6354131677797437,
+   "pr_auc_std": 0.04985031091520761,
+   "f1_mean": 0.6206763222426768,
+   "f1_std": 0.022476156322603018,
+   "precision_mean": 0.6870374287888066,
+   "precision_std": 0.029630215973184448,
+   "recall_mean": 0.5685025817555939,
+   "recall_std": 0.04121042112781718,
+   "busy_human_fpr_mean": 0.05073420438964697,
+   "busy_human_fpr_std": 0.012256142260100716
+  },
+  "sign": {
+   "roc_auc_mean": 0.9528248884743519,
+   "roc_auc_std": 0.004727837810661601,
+   "pr_auc_mean": 0.6369255392756894,
+   "pr_auc_std": 0.0347454586143788,
+   "f1_mean": 0.6331188986801777,
+   "f1_std": 0.03132445945678188,
+   "precision_mean": 0.6882492160348324,
+   "precision_std": 0.06527574430939088,
+   "recall_mean": 0.5898737808376363,
+   "recall_std": 0.030525323464663936,
+   "busy_human_fpr_mean": 0.05220058411525093,
+   "busy_human_fpr_std": 0.01878445483094604
+  },
+  "sage": {
+   "roc_auc_mean": 0.9570793576476493,
+   "roc_auc_std": 0.01005524500311547,
+   "pr_auc_mean": 0.651875423359107,
+   "pr_auc_std": 0.028816234252397932,
+   "f1_mean": 0.6447987628948919,
+   "f1_std": 0.022227885806644802,
+   "precision_mean": 0.6578993720607662,
+   "precision_std": 0.07060640453526439,
+   "recall_mean": 0.6404188181296615,
+   "recall_std": 0.03733569092800368,
+   "busy_human_fpr_mean": 0.0643218498381263,
+   "busy_human_fpr_std": 0.013009490260960054
+  },
+  "gat": {
+   "roc_auc_mean": 0.9487137476319045,
+   "roc_auc_std": 0.014177203245446687,
+   "pr_auc_mean": 0.5751762092912172,
+   "pr_auc_std": 0.03826679724726528,
+   "f1_mean": 0.5673845595092726,
+   "f1_std": 0.0326289218458677,
+   "precision_mean": 0.6126093080910525,
+   "precision_std": 0.05984634413640673,
+   "recall_mean": 0.5370625358577165,
+   "recall_std": 0.06426372547262886,
+   "busy_human_fpr_mean": 0.04093396780486205,
+   "busy_human_fpr_std": 0.03502625910163635
+  }
+ },
+ "model_data": {
+  "editors": 74530,
+  "pages": 2421367,
+  "edges": 2554166,
+  "labeled": 48544,
+  "bots": 555,
+  "splits": 5,
+  "bots_from_flag": 495,
+  "bots_from_name": 60,
+  "train": 33980,
+  "val": 7282,
+  "test": 7282,
+  "test_bots": 83,
+  "trained_at": 1796090564
+ },
+ "subgraph": {
+  "nodes": [
+   {
+    "id": "enwiki|Macy's Thanksgiving Day Parade",
+    "kind": "page",
+    "label": "Macy's Thanksgiving Day Parade",
+    "center": true
+   },
+   {
+    "id": "wiki:enwiki",
+    "kind": "wiki",
+    "label": "enwiki"
+   },
+   {
+    "id": "e0",
+    "kind": "anon",
+    "label": "Anonim"
+   },
+   {
+    "id": "e1",
+    "kind": "bot",
+    "label": "ClueBot NG"
+   },
+   {
+    "id": "enwiki|User talk:~2026-63008-22",
+    "kind": "page",
+    "label": "User talk:~2026-63008-22"
+   },
+   {
+    "id": "enwiki|Timeline of the Joe Biden presidency (2021 Q3)",
+    "kind": "page",
+    "label": "Timeline of the Joe Biden presidency (2021 Q3)"
+   },
+   {
+    "id": "enwiki|User talk:~2026-63015-28",
+    "kind": "page",
+    "label": "User talk:~2026-63015-28"
+   },
+   {
+    "id": "e2",
+    "kind": "bot",
+    "label": "Citation bot"
+   },
+   {
+    "id": "enwiki|Schischkinia",
+    "kind": "page",
+    "label": "Schischkinia"
+   },
+   {
+    "id": "enwiki|User:Blocked Testing Account/writetest",
+    "kind": "page",
+    "label": "User:Blocked Testing Account/writetest"
+   },
+   {
+    "id": "enwiki|Lanthanum(III) selenate",
+    "kind": "page",
+    "label": "Lanthanum(III) selenate"
+   },
+   {
+    "id": "e3",
+    "kind": "human",
+    "label": "Editor A"
+   },
+   {
+    "id": "enwiki|Ruslana Korshunova",
+    "kind": "page",
+    "label": "Ruslana Korshunova"
+   },
+   {
+    "id": "enwiki|Oakwood Cemetery (Austin, Texas)",
+    "kind": "page",
+    "label": "Oakwood Cemetery (Austin, Texas)"
+   },
+   {
+    "id": "enwiki|S. Sloan Colt",
+    "kind": "page",
+    "label": "S. Sloan Colt"
+   },
+   {
+    "id": "e4",
+    "kind": "human",
+    "label": "Editor B"
+   },
+   {
+    "id": "enwiki|Gwen Bristow",
+    "kind": "page",
+    "label": "Gwen Bristow"
+   },
+   {
+    "id": "enwiki|Jubilee Trail",
+    "kind": "page",
+    "label": "Jubilee Trail"
+   },
+   {
+    "id": "enwiki|Christmas controversies",
+    "kind": "page",
+    "label": "Christmas controversies"
+   },
+   {
+    "id": "e5",
+    "kind": "human",
+    "label": "Editor C"
+   },
+   {
+    "id": "enwiki|Kill Tony",
+    "kind": "page",
+    "label": "Kill Tony"
+   },
+   {
+    "id": "enwiki|The Flintstones (film)",
+    "kind": "page",
+    "label": "The Flintstones (film)"
+   },
+   {
+    "id": "enwiki|Make Some Noise (TV series)",
+    "kind": "page",
+    "label": "Make Some Noise (TV series)"
+   },
+   {
+    "id": "e6",
+    "kind": "human",
+    "label": "Editor D"
+   },
+   {
+    "id": "enwiki|Wikipedia:Deleted articles with freaky titles",
+    "kind": "page",
+    "label": "Wikipedia:Deleted articles with freaky titles"
+   },
+   {
+    "id": "enwiki|7 Brew",
+    "kind": "page",
+    "label": "7 Brew"
+   },
+   {
+    "id": "enwiki|Blondie (7 Brew)",
+    "kind": "page",
+    "label": "Blondie (7 Brew)"
+   },
+   {
+    "id": "e7",
+    "kind": "human",
+    "label": "Editor E"
+   },
+   {
+    "id": "enwiki|User:ExcitedZ/header",
+    "kind": "page",
+    "label": "User:ExcitedZ/header"
+   },
+   {
+    "id": "enwiki|User:ExcitedZ/sandbox",
+    "kind": "page",
+    "label": "User:ExcitedZ/sandbox"
+   },
+   {
+    "id": "enwiki|IPod",
+    "kind": "page",
+    "label": "IPod"
+   },
+   {
+    "id": "e8",
+    "kind": "human",
+    "label": "Editor F"
+   },
+   {
+    "id": "enwiki|2004 New Hampshire Republican presidential primary",
+    "kind": "page",
+    "label": "2004 New Hampshire Republican presidential primary"
+   },
+   {
+    "id": "e9",
+    "kind": "human",
+    "label": "Editor G"
+   },
+   {
+    "id": "enwiki|New York Crusade (1957)",
+    "kind": "page",
+    "label": "New York Crusade (1957)"
+   },
+   {
+    "id": "enwiki|Tashkent (store)",
+    "kind": "page",
+    "label": "Tashkent (store)"
+   },
+   {
+    "id": "enwiki|Mercedes Ladies",
+    "kind": "page",
+    "label": "Mercedes Ladies"
+   },
+   {
+    "id": "e10",
+    "kind": "anon",
+    "label": "Anonim"
+   },
+   {
+    "id": "enwiki|Ao Oni",
+    "kind": "page",
+    "label": "Ao Oni"
+   },
+   {
+    "id": "e11",
+    "kind": "anon",
+    "label": "Anonim"
+   },
+   {
+    "id": "enwiki|Exploding Kittens (TV series)",
+    "kind": "page",
+    "label": "Exploding Kittens (TV series)"
+   },
+   {
+    "id": "enwiki|Wake, Rattle, and Roll",
+    "kind": "page",
+    "label": "Wake, Rattle, and Roll"
+   }
+  ],
+  "links": [
+   {
+    "source": "enwiki|Macy's Thanksgiving Day Parade",
+    "target": "wiki:enwiki",
+    "kind": "in_wiki"
+   },
+   {
+    "source": "e0",
+    "target": "enwiki|Macy's Thanksgiving Day Parade",
+    "kind": "edited"
+   },
+   {
+    "source": "e1",
+    "target": "enwiki|Macy's Thanksgiving Day Parade",
+    "kind": "edited"
+   },
+   {
+    "source": "e1",
+    "target": "enwiki|User talk:~2026-63008-22",
+    "kind": "edited"
+   },
+   {
+    "source": "e1",
+    "target": "enwiki|Timeline of the Joe Biden presidency (2021 Q3)",
+    "kind": "edited"
+   },
+   {
+    "source": "e1",
+    "target": "enwiki|User talk:~2026-63015-28",
+    "kind": "edited"
+   },
+   {
+    "source": "e2",
+    "target": "enwiki|Macy's Thanksgiving Day Parade",
+    "kind": "edited"
+   },
+   {
+    "source": "e2",
+    "target": "enwiki|Schischkinia",
+    "kind": "edited"
+   },
+   {
+    "source": "e2",
+    "target": "enwiki|User:Blocked Testing Account/writetest",
+    "kind": "edited"
+   },
+   {
+    "source": "e2",
+    "target": "enwiki|Lanthanum(III) selenate",
+    "kind": "edited"
+   },
+   {
+    "source": "e3",
+    "target": "enwiki|Macy's Thanksgiving Day Parade",
+    "kind": "edited"
+   },
+   {
+    "source": "e3",
+    "target": "enwiki|Ruslana Korshunova",
+    "kind": "edited"
+   },
+   {
+    "source": "e3",
+    "target": "enwiki|Oakwood Cemetery (Austin, Texas)",
+    "kind": "edited"
+   },
+   {
+    "source": "e3",
+    "target": "enwiki|S. Sloan Colt",
+    "kind": "edited"
+   },
+   {
+    "source": "e4",
+    "target": "enwiki|Macy's Thanksgiving Day Parade",
+    "kind": "edited"
+   },
+   {
+    "source": "e4",
+    "target": "enwiki|Gwen Bristow",
+    "kind": "edited"
+   },
+   {
+    "source": "e4",
+    "target": "enwiki|Jubilee Trail",
+    "kind": "edited"
+   },
+   {
+    "source": "e4",
+    "target": "enwiki|Christmas controversies",
+    "kind": "edited"
+   },
+   {
+    "source": "e5",
+    "target": "enwiki|Macy's Thanksgiving Day Parade",
+    "kind": "edited"
+   },
+   {
+    "source": "e5",
+    "target": "enwiki|Kill Tony",
+    "kind": "edited"
+   },
+   {
+    "source": "e5",
+    "target": "enwiki|The Flintstones (film)",
+    "kind": "edited"
+   },
+   {
+    "source": "e5",
+    "target": "enwiki|Make Some Noise (TV series)",
+    "kind": "edited"
+   },
+   {
+    "source": "e6",
+    "target": "enwiki|Macy's Thanksgiving Day Parade",
+    "kind": "edited"
+   },
+   {
+    "source": "e6",
+    "target": "enwiki|Wikipedia:Deleted articles with freaky titles",
+    "kind": "edited"
+   },
+   {
+    "source": "e6",
+    "target": "enwiki|7 Brew",
+    "kind": "edited"
+   },
+   {
+    "source": "e6",
+    "target": "enwiki|Blondie (7 Brew)",
+    "kind": "edited"
+   },
+   {
+    "source": "e7",
+    "target": "enwiki|Macy's Thanksgiving Day Parade",
+    "kind": "edited"
+   },
+   {
+    "source": "e7",
+    "target": "enwiki|User:ExcitedZ/header",
+    "kind": "edited"
+   },
+   {
+    "source": "e7",
+    "target": "enwiki|User:ExcitedZ/sandbox",
+    "kind": "edited"
+   },
+   {
+    "source": "e7",
+    "target": "enwiki|IPod",
+    "kind": "edited"
+   },
+   {
+    "source": "e8",
+    "target": "enwiki|Macy's Thanksgiving Day Parade",
+    "kind": "edited"
+   },
+   {
+    "source": "e8",
+    "target": "enwiki|2004 New Hampshire Republican presidential primary",
+    "kind": "edited"
+   },
+   {
+    "source": "e9",
+    "target": "enwiki|Macy's Thanksgiving Day Parade",
+    "kind": "edited"
+   },
+   {
+    "source": "e9",
+    "target": "enwiki|New York Crusade (1957)",
+    "kind": "edited"
+   },
+   {
+    "source": "e9",
+    "target": "enwiki|Tashkent (store)",
+    "kind": "edited"
+   },
+   {
+    "source": "e9",
+    "target": "enwiki|Mercedes Ladies",
+    "kind": "edited"
+   },
+   {
+    "source": "e10",
+    "target": "enwiki|Macy's Thanksgiving Day Parade",
+    "kind": "edited"
+   },
+   {
+    "source": "e10",
+    "target": "enwiki|Ao Oni",
+    "kind": "edited"
+   },
+   {
+    "source": "e11",
+    "target": "enwiki|Macy's Thanksgiving Day Parade",
+    "kind": "edited"
+   },
+   {
+    "source": "e11",
+    "target": "enwiki|Exploding Kittens (TV series)",
+    "kind": "edited"
+   },
+   {
+    "source": "e11",
+    "target": "enwiki|Wake, Rattle, and Roll",
+    "kind": "edited"
+   }
+  ]
+ }
+}

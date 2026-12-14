@@ -1,0 +1,14 @@
+digraph M { graph [rankdir=LR, dpi=220, pad=0.2, nodesep=0.25, ranksep=1.0, bgcolor="transparent"];
+ node [fontname="Arial", fontsize=12, style=filled, penwidth=0];
+ edge [color="#4A5568", penwidth=1.8, arrowsize=0.8];
+ subgraph cluster0 { label="hop-2: co-editor\n(maks. 10 terbaru / halaman)"; fontname="Arial"; fontsize=11; color="#CBD5E0"; style="rounded";
+   node [shape=circle, width=0.45, fixedsize=true, fontcolor="white", label=""];
+   o1 [fillcolor="#2E86AB"]; o2 [fillcolor="#E4572E"]; o3 [fillcolor="#2E86AB"]; o4 [fillcolor="#9AA5B1"]; o5 [fillcolor="#2E86AB"]; }
+ subgraph cluster1 { label="hop-1: halaman\n(maks. 30 terbaru)"; fontname="Arial"; fontsize=11; color="#CBD5E0"; style="rounded";
+   node [shape=box, style="rounded,filled", fillcolor="#F2B134", width=0.9, height=0.45, fixedsize=true, fontcolor="#1B1F2A"];
+   p1 [label="h(1) p1"]; p2 [label="h(1) p2"]; p3 [label="h(1) p3"]; }
+ t [shape=circle, width=1.1, fixedsize=true, fillcolor="#1B1F2A", fontcolor="white", label="h(2)\neditor\ntarget"];
+ out [shape=box, style="rounded,filled", fillcolor="#EDF2F7", fontcolor="#1B1F2A", label="P(bot)"];
+ o1 -> p1; o2 -> p1; o3 -> p2; o4 -> p2; o2 -> p3; o5 -> p3;
+ p1 -> t; p2 -> t; p3 -> t; t -> out;
+}

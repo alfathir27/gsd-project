@@ -1,0 +1,16 @@
+# data & environments
+wikigraph/neo4j-data/
+wikigraph/neo4j-data-b/
+wikigraph/.venv/
+wikigraph/logs/
+__pycache__/
+*.pyc
+
+# web build & deps (also covered by wikigraph-web/.gitignore)
+wikigraph-web/node_modules/
+wikigraph-web/.next/
+wikigraph-web/out/
+
+.env*
+.DS_Store
+~$*

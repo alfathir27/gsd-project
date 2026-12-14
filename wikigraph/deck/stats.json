@@ -1,0 +1,146 @@
+{
+ "editors": 78530,
+ "pages": 2642638,
+ "wikis": 632,
+ "edited_edges": 2788432,
+ "in_wiki_edges": 2643274,
+ "density": 1.3436519443823177e-05,
+ "editor_deg": {
+  "mean": 35.50785686998599,
+  "median": 1.0,
+  "max": 475653
+ },
+ "page_deg": {
+  "mean": 1.0551698719234341,
+  "median": 1.0,
+  "max": 117,
+  "frac_deg1": 0.9591381793495741
+ },
+ "deg_bot": {
+  "n": 569,
+  "median": 34.0,
+  "mean": 2927.5202108963094,
+  "max": 475653
+ },
+ "deg_human_reg": {
+  "n": 50150,
+  "median": 2.0,
+  "mean": 21.287337986041873,
+  "max": 84252
+ },
+ "deg_anon": {
+  "n": 27811,
+  "median": 1.0,
+  "mean": 1.981697889324368,
+  "max": 2614
+ },
+ "hist_bot": {
+  "1": 11.1,
+  "2–5": 17.0,
+  "6–20": 16.0,
+  "21–100": 19.9,
+  "101–1000": 20.4,
+  ">1000": 15.6
+ },
+ "hist_human_reg": {
+  "1": 42.4,
+  "2–5": 31.1,
+  "6–20": 15.9,
+  "21–100": 8.1,
+  "101–1000": 2.3,
+  ">1000": 0.2
+ },
+ "components": 37791,
+ "giant_frac": 0.876314509063755,
+ "coedit_pairs": 80295,
+ "edge_homophily": 0.7784419951429106,
+ "base_rate_bot": 0.011218675447071117,
+ "bot_neighbors_of_bots": 0.1549069499328023,
+ "bot_neighbors_of_humans": 0.19899758852890082,
+ "isolated_bots_frac": 0.30755711775043937,
+ "isolated_humans_frac": 0.4788434695912263,
+ "top_pages": [
+  [
+   "enwiki|Hammer",
+   117
+  ],
+  [
+   "enwiki|Wikipedia:Administrator intervention against vandalism",
+   107
+  ],
+  [
+   "enwiki|Wikipedia:Administrators' noticeboard/Incidents",
+   98
+  ],
+  [
+   "enwiki|Wikipedia:Articles for deletion/2011 Jupiter incident",
+   96
+  ],
+  [
+   "enwiki|Wikipedia:Requests for page protection/Increase",
+   93
+  ],
+  [
+   "enwiki|Wikipedia:Teahouse",
+   88
+  ],
+  [
+   "commonswiki|Commons:Deletion requests/2026/11/29",
+   84
+  ],
+  [
+   "enwiki|2011 Jupiter incident",
+   80
+  ]
+ ],
+ "top_editors": [
+  [
+   "SchlurcherBot",
+   475653,
+   1
+  ],
+  [
+   "CollationBot",
+   154915,
+   1
+  ],
+  [
+   "TreskBot",
+   97801,
+   1
+  ],
+  [
+   "Printstream",
+   84252,
+   0
+  ],
+  [
+   "InternetArchiveBot",
+   79173,
+   1
+  ],
+  [
+   "Rkieferbot",
+   63487,
+   1
+  ],
+  [
+   "Nurbot",
+   58192,
+   1
+  ],
+  [
+   "Tegebot",
+   55516,
+   1
+  ]
+ ],
+ "wiki_top": {
+  "commonswiki": 882004,
+  "wikidatawiki": 378323,
+  "enwiki": 271012,
+  "zhwikisource": 155373,
+  "ttwiki": 119083,
+  "ruwiktionary": 108667
+ }
+}

@@ -1,0 +1,25 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.35, ranksep=0.28, dpi=220, fontname="Open Sans", pad=0.2];
+  node  [fontname="Open Sans", fontsize=11, style=filled, fillcolor="#ffffff", color="#1c4587", penwidth=1.3, width=3.9];
+  edge  [color="#333333", arrowsize=0.7, fontname="Open Sans", fontsize=10];
+
+  start  [label="Mulai", shape=box, style="rounded,filled", fillcolor="#cfe2f3", width=1.6];
+  src    [label="Input: stream suntingan Wikimedia\n(EventStreams recentchange, SSE)", shape=parallelogram];
+  parse  [label="Parsing & penyaringan event edit/new;\nekstraksi atribut suntingan", shape=box];
+  db     [label="Simpan ke Neo4j:\nEditor -EDITED-> Page -IN_WIKI-> Wiki", shape=cylinder, height=0.8];
+  eda    [label="Eksplorasi graf dengan Cypher\n(degree, PageRank, homophily, statistik label)", shape=box];
+  label  [label="Pelabelan (flag bot + nama akun bot)\n& rekayasa fitur node editor/halaman", shape=box];
+  build  [label="Konstruksi graf heterogen PyTorch Geometric\n(30 halaman terbaru / 10 editor terbaru)", shape=box];
+  split  [label="Split terstratifikasi 70/15/15\n(diulang 5 kali)", shape=box];
+  train  [label="Pelatihan model: MLP (baseline),\nSIGN, GraphSAGE, GAT", shape=box];
+  eval   [label="Evaluasi: PR-AUC, ROC-AUC, F1,\nFP manusia aktif", shape=box];
+  ok     [label="Model graf\nlebih baik & stabil?", shape=diamond, width=2.4, height=1.1, fillcolor="#fff2cc"];
+  deploy [label="Deploy model terbaik ke dashboard web\n(prediksi realtime, trending, halaman serupa)", shape=box];
+  out    [label="Output: dashboard realtime\n& laporan analisis", shape=parallelogram];
+  stop   [label="Selesai", shape=box, style="rounded,filled", fillcolor="#cfe2f3", width=1.6];
+
+  start -> src -> parse -> db -> eda -> label -> build -> split -> train -> eval -> ok;
+  ok -> deploy [label="  Ya"];
+  ok:e -> label:e [label="  Tidak: perbaiki fitur /\n  hyperparameter", constraint=false];
+  deploy -> out -> stop;
+}

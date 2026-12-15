@@ -6,6 +6,7 @@
 Usage:  uv run python export_web.py ../wikigraph-web/public/data
 """
 import json
+import re
 import os
 import sys
 import time
@@ -105,6 +106,18 @@ nodes = {CENTER: {"id": CENTER, "kind": "page", "label": "Macy's Thanksgiving Da
          "wiki:enwiki": {"id": "wiki:enwiki", "kind": "wiki", "label": "enwiki"}}
 links = [{"source": CENTER, "target": "wiki:enwiki", "kind": "in_wiki"}]
 letters = iter("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+# User pages carry a username in their title, which would undo the editor anonymisation.
+USER_NS = re.compile(r"^(User|User talk|Pengguna|Pembicaraan Pengguna|Benutzer(in)?|Benutzer(in)? Diskussion|Utilisat(eur|rice)|Discussion utilisat(eur|rice)|Usuari[oa]|Usuari[oa] (discusión|Discussão)|Utente|Discussioni utente|Gebruiker|Overleg gebruiker|Użytkownik|Dyskusja użytkownika|Kullanıcı|Kullanıcı mesaj|Usuário|Utilizador|Участник|Участница|Обсуждение участника|Обсуждение участницы|利用者|利用者‐会話|用户|用户讨论|使用者|使用者討論)(/|:)", re.I)
+masked = iter(range(10 ** 6))
+
+
+def page_node(key):
+    title = key.split("|", 1)[1]
+    if USER_NS.match(title):
+        return {"id": f"u{next(masked)}", "kind": "page", "label": "Halaman pengguna"}
+    return {"id": key, "kind": "page", "label": title}
+
+
 for i, row in enumerate(rows):
     is_bot = bool(row["bot"]) or (not row["anon"] and bool(BOT_NAME_RE.search(row["name"])))
     kind = "bot" if is_bot else ("anon" if row["anon"] else "human")
@@ -113,8 +126,9 @@ for i, row in enumerate(rows):
     nodes[nid] = {"id": nid, "kind": kind, "label": label}
     links.append({"source": nid, "target": CENTER, "kind": "edited"})
     for o in row["others"]:
-        nodes.setdefault(o, {"id": o, "kind": "page", "label": o.split("|", 1)[1]})
-        links.append({"source": nid, "target": o, "kind": "edited"})
+        node = nodes.get(o) or page_node(o)
+        nodes.setdefault(o, node)
+        links.append({"source": nid, "target": node["id"], "kind": "edited"})
 analysis["subgraph"] = {"nodes": list(nodes.values()), "links": links}
 
 with open(os.path.join(OUT, "analysis.json"), "w") as f:

@@ -191,9 +191,9 @@
     "label": "ClueBot NG"
    },
    {
-    "id": "enwiki|User talk:~2026-63008-22",
+    "id": "u0",
     "kind": "page",
-    "label": "User talk:~2026-63008-22"
+    "label": "Halaman pengguna"
    },
    {
     "id": "enwiki|Timeline of the Joe Biden presidency (2021 Q3)",
@@ -201,9 +201,9 @@
     "label": "Timeline of the Joe Biden presidency (2021 Q3)"
    },
    {
-    "id": "enwiki|User talk:~2026-63015-28",
+    "id": "u1",
     "kind": "page",
-    "label": "User talk:~2026-63015-28"
+    "label": "Halaman pengguna"
    },
    {
     "id": "e2",
@@ -216,9 +216,9 @@
     "label": "Schischkinia"
    },
    {
-    "id": "enwiki|User:Blocked Testing Account/writetest",
+    "id": "u2",
     "kind": "page",
-    "label": "User:Blocked Testing Account/writetest"
+    "label": "Halaman pengguna"
    },
    {
     "id": "enwiki|Lanthanum(III) selenate",
@@ -311,14 +311,14 @@
     "label": "Editor E"
    },
    {
-    "id": "enwiki|User:ExcitedZ/header",
+    "id": "u3",
     "kind": "page",
-    "label": "User:ExcitedZ/header"
+    "label": "Halaman pengguna"
    },
    {
-    "id": "enwiki|User:ExcitedZ/sandbox",
+    "id": "u4",
     "kind": "page",
-    "label": "User:ExcitedZ/sandbox"
+    "label": "Halaman pengguna"
    },
    {
     "id": "enwiki|IPod",
@@ -399,7 +399,7 @@
    },
    {
     "source": "e1",
-    "target": "enwiki|User talk:~2026-63008-22",
+    "target": "u0",
     "kind": "edited"
    },
    {
@@ -409,7 +409,7 @@
    },
    {
     "source": "e1",
-    "target": "enwiki|User talk:~2026-63015-28",
+    "target": "u1",
     "kind": "edited"
    },
    {
@@ -424,7 +424,7 @@
    },
    {
     "source": "e2",
-    "target": "enwiki|User:Blocked Testing Account/writetest",
+    "target": "u2",
     "kind": "edited"
    },
    {
@@ -519,12 +519,12 @@
    },
    {
     "source": "e7",
-    "target": "enwiki|User:ExcitedZ/header",
+    "target": "u3",
     "kind": "edited"
    },
    {
     "source": "e7",
-    "target": "enwiki|User:ExcitedZ/sandbox",
+    "target": "u4",
     "kind": "edited"
    },
    {

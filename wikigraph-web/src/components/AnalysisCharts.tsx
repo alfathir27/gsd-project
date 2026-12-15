@@ -94,7 +94,7 @@ export function TemporalChart({ rows }: { rows: { name: string; a: number; bAll:
         <YAxis tick={axis} tickLine={false} axisLine={false} domain={[0, 1]} />
         <Tooltip contentStyle={tip} formatter={(v) => Number(v).toFixed(3)} />
         <Legend wrapperStyle={{ fontSize: 13 }} />
-        <Bar dataKey="a" name="Snapshot A (split acak)" fill="#93c5fd" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="a" name="Snapshot A (pembagian acak)" fill="#93c5fd" radius={[4, 4, 0, 0]} />
         <Bar dataKey="bAll" name="Snapshot B, semua akun" fill="#2563eb" radius={[4, 4, 0, 0]}>
           <LabelList dataKey="bAll" position="top" formatter={(v) => Number(v).toFixed(2)} style={{ fontSize: 11, fill: "#0b1b3f" }} />
         </Bar>

@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 // Cloudflare Pages. Live data comes straight from Wikimedia EventStreams in the browser.
 const nextConfig: NextConfig = {
   output: "export",
+  trailingSlash: true,
   images: { unoptimized: true },
   turbopack: {
     rules: {

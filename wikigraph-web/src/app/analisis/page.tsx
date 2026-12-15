@@ -63,16 +63,16 @@ export default function AnalisisPage() {
       <Blobs variant="a" />
       <div className="mx-auto max-w-[1360px] px-5 md:px-8">
         <header className="pt-10 md:pt-14">
-          <PageTitle first="Analisis " accent="Graf" sub={`${id.format(a.window.edits)} suntingan Wikimedia dari ${date(a.window.from)} sampai ${date(a.window.to)}. Semua angka di halaman ini dihitung dari graf di Neo4j saat snapshot dibuat.`} />
+          <PageTitle first="Analisis " accent="Graf" sub={`${id.format(a.window.edits)} suntingan Wikimedia dari ${date(a.window.from)} sampai ${date(a.window.to)}. Data ini adalah snapshot, yaitu potongan data pada rentang waktu tersebut, yang disimpan di Neo4j (basis data khusus graf). Node adalah titik di graf (editor, halaman, atau wiki) dan edge adalah garis penghubungnya.`} />
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <Pill icon={UserRound} value={id.format(c.editors)} label="Node editor" />
             <Pill icon={FileText} value={id.format(c.pages)} label="Node halaman" />
             <Pill icon={Globe} value={id.format(c.wikis)} label="Node wiki" />
-            <Pill icon={Link2} value={id.format(c.edges)} label="Edge EDITED" />
+            <Pill icon={Link2} value={id.format(c.edges)} label="Edge EDITED (editor menyunting halaman)" />
           </div>
         </header>
 
-        <Section first="Definisi " accent="Graf" lead="Graf heterogen dengan tiga tipe node dan dua tipe edge. Bagian editor ke halaman bersifat bipartit, jadi tidak ada edge langsung antar-editor.">
+        <Section first="Definisi " accent="Graf" lead="Grafnya heterogen, artinya punya lebih dari satu jenis node dan edge. Ada tiga jenis node (Editor, Page, Wiki) dan dua jenis edge: EDITED dari editor ke halaman, dan IN_WIKI dari halaman ke wikinya. Bagian editor ke halaman bersifat bipartit, jadi garis hanya menghubungkan editor dengan halaman, tidak pernah editor dengan editor.">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
             <div className="card p-6 text-[17px]">
               <Label>Definisi formal</Label>
@@ -83,21 +83,24 @@ E &\subseteq (V_{\text{editor}}\times V_{\text{page}}) \cup (V_{\text{page}}\tim
 \tau &: V \to \{\text{Editor},\ \text{Page},\ \text{Wiki}\}\\
 \phi &: E \to \{\texttt{EDITED},\ \texttt{IN\_WIKI}\}
 \end{aligned}`}</TeX>
+              <p className="mt-3 text-[14px] leading-relaxed text-slate">τ memberi jenis pada setiap node, φ memberi jenis pada setiap edge.</p>
             </div>
             <div className="grid gap-6">
               <div className="card p-6 text-[16px]">
                 <Label>Matriks ketetanggaan dan degree</Label>
                 <TeX block>{String.raw`A=\begin{pmatrix}\mathbf{0} & B\\ B^{\top} & \mathbf{0}\end{pmatrix},\qquad \deg(e)=\sum_{p}B_{ep}`}</TeX>
+                <p className="mt-3 text-[14px] leading-relaxed text-slate">B mencatat editor mana menyunting halaman mana. Degree adalah banyaknya garis yang menempel pada sebuah node, jadi degree editor sama dengan jumlah halaman berbeda yang ia sunting.</p>
               </div>
               <div className="card p-6 text-[16px]">
                 <Label>Kemiripan halaman (Jaccard)</Label>
                 <TeX block>{String.raw`J(p,q)=\frac{|N(p)\cap N(q)|}{|N(p)\cup N(q)|}`}</TeX>
+                <p className="mt-3 text-[14px] leading-relaxed text-slate">Jaccard menilai kemiripan dua halaman dari editornya: jumlah editor yang menyunting keduanya dibagi jumlah editor gabungan. Nilainya 0 bila tidak ada editor yang sama dan 1 bila editornya persis sama.</p>
               </div>
             </div>
           </div>
         </Section>
 
-        <Section first="Seperti apa " accent="Grafnya?" lead="Subgraf dua lompatan di sekitar satu halaman Wikipedia bahasa Inggris. Tiap editor membawa tiga halaman lain yang terakhir ia sunting. Nama akun manusia disamarkan.">
+        <Section first="Seperti apa " accent="Grafnya?" lead="Potongan kecil graf (subgraf) di sekitar satu halaman Wikipedia bahasa Inggris, sampai dua langkah dari halaman itu. Langkah pertama adalah editor yang menyuntingnya, langkah kedua adalah tiga halaman lain yang terakhir disunting tiap editor. Nama akun manusia disamarkan.">
           <div className="relative">
             <div className="card overflow-hidden"><SubgraphView data={a.subgraph} /></div>
             <HandNote text="Data asli dari Neo4j" dir="left" className="absolute -top-16 right-4 hidden md:block" />
@@ -109,27 +112,27 @@ E &\subseteq (V_{\text{editor}}\times V_{\text{page}}) \cup (V_{\text{page}}\tim
           </ul>
         </Section>
 
-        <Section first="Struktur " accent="Graf" lead="Grafnya sangat jarang, tetapi hampir semua node tetap tersambung. Bot jelas berperan sebagai hub.">
+        <Section first="Struktur " accent="Graf" lead="Grafnya sangat jarang, tetapi hampir semua node masih berada di satu komponen terhubung, yaitu bagian graf yang node-nya bisa saling dicapai lewat garis. Bot berperan sebagai hub: satu akun bot terhubung ke banyak sekali halaman.">
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <Pill icon={Boxes} value={sci(a.density)} label="Densitas graf bipartit" />
+            <Pill icon={Boxes} value={sci(a.density)} label="Density (kepadatan) graf editor-halaman" />
             <Pill icon={FileText} value={pct(a.pages_deg1)} label="Halaman dengan satu editor" />
             <Pill icon={Share2} value={pct(a.giant)} label={`Komponen terbesar (${id.format(a.components)} komponen)`} />
-            <Pill icon={Network} value={`${a.median_degree.bot} vs ${a.median_degree.human}`} label="Median degree bot vs manusia" orange />
+            <Pill icon={Network} value={`${a.median_degree.bot} vs ${a.median_degree.human}`} label="Median degree (halaman per akun) bot vs manusia" orange />
           </div>
           <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <div className="card p-6 text-[16px]">
-              <Label>Densitas</Label>
+              <Label>Density (kepadatan)</Label>
               <TeX block>{String.raw`\rho=\frac{|E_{\texttt{EDITED}}|}{|V_{\text{editor}}|\,|V_{\text{page}}|}`}</TeX>
-              <p className="mt-3 text-[14px] leading-relaxed text-slate">Dari {id.format(c.editors)} editor dan {id.format(c.pages)} halaman, hanya {id.format(c.edges)} pasangan yang benar-benar terhubung.</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-slate">Density membandingkan jumlah garis yang ada dengan jumlah garis yang mungkin ada. Dari {id.format(c.editors)} editor dan {id.format(c.pages)} halaman, hanya {id.format(c.edges)} pasangan yang benar-benar terhubung.</p>
             </div>
             <div className="card p-6">
-              <Label>Distribusi degree editor (% akun)</Label>
+              <Label>Sebaran degree editor (% akun)</Label>
               <div className="mt-3"><DegreeChart {...a.degree_hist} /></div>
             </div>
           </div>
         </Section>
 
-        <Section first="Homophily vs " accent="Heterophily" lead="Kalau bot cenderung bertetangga dengan bot, GNN cukup meniru tetangganya. Ternyata tidak begitu.">
+        <Section first="Homophily atau " accent="Heterofili" lead="Homophily adalah kecenderungan node terhubung dengan node yang mirip, dan kebalikannya disebut heterofili. Dua editor kami sebut bertetangga bila pernah menyunting halaman yang sama. Kalau bot memang cenderung bertetangga dengan bot, GNN (model yang menebak label node sambil melihat tetangganya) cukup meniru label tetangga. Data kami tidak menunjukkan pola itu.">
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="card p-6">
               <Label>Porsi tetangga bot rata-rata</Label>
@@ -140,10 +143,10 @@ E &\subseteq (V_{\text{editor}}\times V_{\text{page}}) \cup (V_{\text{page}}\tim
               <span className="bubble bubble-white h-12 w-12"><PieChart size={22} aria-hidden /></span>
               <h3 className="font-display mt-4 text-[26px] font-extrabold leading-tight">Graf heterofilik terhadap label</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-blue-50/90">
-                Porsi tetangga bot pada akun bot ({pct(a.homophily.bot)}) malah sedikit lebih rendah daripada pada akun manusia ({pct(a.homophily.human)}). Label tidak menular lewat tetangga.
+                Porsi tetangga bot pada akun bot ({pct(a.homophily.bot)}) malah sedikit lebih rendah daripada pada akun manusia ({pct(a.homophily.human)}). Jadi label bot tidak menular lewat tetangga. Batang abu-abu di grafik adalah base rate, yaitu porsi bot di seluruh akun, sebagai pembanding.
               </p>
               <p className="mt-3 text-[15px] leading-relaxed text-blue-50/90">
-                Sinyal graf datang dari struktur: degree, halaman tempat akun beroperasi, dan perilaku co-editor. Karena itu model memakai skip connection agar fitur akun itu sendiri tetap terbawa.
+                Petunjuk dari graf datang dari bentuk hubungannya: berapa banyak halaman yang disunting, halaman apa saja, dan bagaimana perilaku co-editor (editor lain di halaman yang sama). Karena itu model memakai skip connection, jalur pintas yang membawa fitur akun itu sendiri (ciri angka seperti jumlah suntingan) langsung ke tahap akhir supaya tidak tertutup informasi tetangga.
               </p>
             </div>
           </div>
@@ -158,7 +161,7 @@ E &\subseteq (V_{\text{editor}}\times V_{\text{page}}) \cup (V_{\text{page}}\tim
           </div>
         </section>
 
-        <Section first="Komunitas di " accent="Graf Co-edit" lead={`Dua editor terhubung bila menyunting halaman yang sama (proyeksi B·Bᵀ, ${id.format(m2.analysis.coedit.nodes)} editor dan ${id.format(m2.analysis.coedit.edges)} edge). Komunitas dicari dengan Louvain dan Leiden.`}>
+        <Section first="Komunitas di " accent="Graf Co-edit" lead={`Di graf co-edit, dua editor terhubung bila menyunting halaman yang sama (proyeksi B·Bᵀ, ${id.format(m2.analysis.coedit.nodes)} editor dan ${id.format(m2.analysis.coedit.edges)} edge). Komunitas adalah kelompok editor yang garis di dalamnya jauh lebih rapat daripada garis ke luar. Kelompok ini dicari dengan dua algoritma, Louvain dan Leiden.`}>
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="card overflow-hidden">
               <table className="w-full text-left text-[14px]">
@@ -177,7 +180,7 @@ E &\subseteq (V_{\text{editor}}\times V_{\text{page}}) \cup (V_{\text{page}}\tim
                 </tbody>
               </table>
               <p className="border-t border-line px-5 py-4 text-[13px] leading-relaxed text-slate">
-                Leiden sedikit lebih baik daripada Louvain, sesuai dengan sifat Leiden yang menjamin komunitasnya tersambung.
+                Modularity menilai seberapa jelas pembagian komunitas, dari 0 sampai 1, dan di atas 0,3 sudah dianggap jelas. Leiden adalah perbaikan Louvain yang menjamin setiap komunitas tersambung, dan hasilnya di sini sedikit lebih baik.
               </p>
             </div>
             <div className="hero-grad rounded-[24px] p-7 text-white shadow-[0_24px_50px_-28px_rgba(16,41,109,0.9)]">
@@ -186,7 +189,7 @@ E &\subseteq (V_{\text{editor}}\times V_{\text{page}}) \cup (V_{\text{page}}\tim
               <p className="mt-3 text-[15px] leading-relaxed text-blue-50/90">
                 Dari {m2.analysis.communities[1].size_ge5} komunitas Leiden berukuran lima editor atau lebih, tidak ada satu pun yang mayoritas anggotanya bot. {id.format(m2.analysis.communities[1].bots_in_graph)} bot di graf co-edit tersebar di komunitas yang didominasi manusia.
               </p>
-              <p className="mt-3 text-[15px] leading-relaxed text-blue-50/90">Ini sejalan dengan hasil homophily: struktur komunitas mengikuti topik dan wiki, bukan jenis akun.</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-blue-50/90">Ini sejalan dengan hasil homophily. Komunitas terbentuk mengikuti topik dan wiki yang disunting, dan jenis akun tidak banyak berpengaruh.</p>
             </div>
           </div>
           <div className="card mt-6 overflow-hidden">
@@ -203,12 +206,13 @@ E &\subseteq (V_{\text{editor}}\times V_{\text{page}}) \cup (V_{\text{page}}\tim
           </div>
         </Section>
 
-        <Section first="Sentralitas " accent="PageRank" lead="PageRank dihitung pada graf bipartit editor-halaman (damping 0,85). Akun yang menyunting banyak halaman ramai mendapat skor tinggi.">
+        <Section first="Sentralitas " accent="PageRank" lead="PageRank adalah skor kepentingan node, salah satu ukuran sentralitas. Sebuah node dianggap penting kalau terhubung dengan banyak node, terutama node yang juga penting. Kami menghitungnya pada graf editor-halaman dengan damping 0,85 (peluang terus mengikuti garis sebelum melompat acak). Akun yang menyunting banyak halaman ramai mendapat skor tinggi.">
           <div className="grid gap-4 sm:grid-cols-3">
             <Pill icon={Crown} value={pct(m2.analysis.pagerank.bot_share_top100, 0)} label="Bot di 100 PageRank teratas" orange />
             <Pill icon={PieChart} value={m2.analysis.pagerank.auc_as_bot_score.toFixed(3)} label="ROC-AUC PageRank saja sebagai skor bot" />
             <Pill icon={Network} value={m2.analysis.pagerank.ap_as_bot_score.toFixed(3)} label="PR-AUC PageRank saja" />
           </div>
+          <p className="mt-4 max-w-3xl text-[14px] leading-relaxed text-slate">Dua angka terakhir menilai PageRank kalau dipakai langsung sebagai skor bot. ROC-AUC adalah peluang sebuah bot mendapat skor lebih tinggi daripada manusia yang dipilih acak (0,5 berarti menebak asal, 1 sempurna). PR-AUC mengukur seberapa baik bot ditemukan tanpa banyak salah tuduh. Ukuran ini cocok saat bot sangat sedikit, dan menebak asal hanya mendapat sekitar 0,01.</p>
           <div className="card mt-6 overflow-hidden">
             <p className="px-5 pt-5 text-[13px] font-bold text-royal">Editor dengan PageRank tertinggi (× 10⁻⁴)</p>
             <ol className="mt-2 divide-y divide-line">
@@ -221,12 +225,12 @@ E &\subseteq (V_{\text{editor}}\times V_{\text{page}}) \cup (V_{\text{page}}\tim
               ))}
             </ol>
             <p className="border-t border-line px-5 py-4 text-[13px] leading-relaxed text-slate">
-              PageRank saja sudah lumayan memisahkan bot, tetapi PR-AUC-nya jauh di bawah GraphSAGE (0,652). Sentralitas membantu, tetapi perilaku akun tetap dibutuhkan.
+              PageRank saja sudah lumayan memisahkan bot, tetapi PR-AUC-nya jauh di bawah GraphSAGE (0,652). Sentralitas membantu, tetapi model tetap perlu melihat perilaku akun.
             </p>
           </div>
         </Section>
 
-        <Section first="Hasil " accent="Model" lead="Empat model dibandingkan pada lima split acak terstratifikasi. PR-AUC dipakai karena bot hanya sekitar satu persen akun terdaftar.">
+        <Section first="Hasil " accent="Model" lead="Kami membandingkan empat model. MLP hanya melihat fitur akun itu sendiri, tanpa graf. Tiga lainnya GNN: SIGN merata-ratakan informasi tetangga sekali di awal, GraphSAGE belajar cara terbaik merangkum tetangga, dan GAT memberi bobot berbeda untuk tiap tetangga. Data dibagi acak menjadi data latih, validasi, dan uji (70%, 15%, 15%) sebanyak lima kali, dengan porsi bot dijaga sama di tiap bagian. Ukuran utamanya PR-AUC karena bot hanya sekitar satu persen akun terdaftar.">
           <div className="card p-6 text-[16px]">
             <Label>Message passing dua lapis</Label>
             <TeX block>{String.raw`\begin{aligned}
@@ -234,9 +238,12 @@ h_p^{(1)} &= \sigma\big(W_1 x_p + \operatorname{AGG}\{x_o : o\to p\}\big)\\
 h_e^{(2)} &= \sigma\big(W_2 h_e^{(1)} + \operatorname{AGG}\{h_p^{(1)} : p\in N(e)\}\big)\\
 \hat y_e &= \operatorname{softmax}\big(W h_e^{(2)} + W_{\text{skip}}\,x_e\big)
 \end{aligned}`}</TeX>
+            <p className="mt-3 text-[14px] leading-relaxed text-slate">Message passing adalah cara kerja GNN: setiap node mengumpulkan informasi dari tetangganya (AGG), lalu memperbarui dirinya. Di lapis pertama halaman mengumpulkan informasi dari editor yang menyuntingnya. Di lapis kedua editor mengumpulkan dari halaman-halaman yang ia sunting. Suku W_skip adalah skip connection yang membawa fitur akun langsung ke hasil akhir.</p>
           </div>
           <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
-            <div className="card p-6"><ModelChart rows={models} /></div>
+            <div className="card p-6"><ModelChart rows={models} />
+              <p className="mt-3 text-[14px] leading-relaxed text-slate">F1 menggabungkan precision (dari akun yang ditebak bot, berapa persen yang benar bot) dan recall (dari semua bot, berapa persen yang berhasil ditemukan) menjadi satu angka 0 sampai 1. F1 dihitung setelah skor dipotong dengan ambang, yaitu batas skor untuk memutuskan bot.</p>
+            </div>
             <div className="card overflow-hidden">
               <table className="w-full text-left text-[14px]">
                 <thead className="bg-royal text-white">
@@ -253,13 +260,13 @@ h_e^{(2)} &= \sigma\big(W_2 h_e^{(1)} + \operatorname{AGG}\{h_p^{(1)} : p\in N(e
                 </tbody>
               </table>
               <p className="border-t border-line px-5 py-4 text-[13px] leading-relaxed text-slate">
-                Selisih GraphSAGE dan MLP masih di dalam simpangan baku. Data latih: {id.format(a.model_data.labeled)} akun terdaftar, {id.format(a.model_data.bots)} bot.
+                Angka setelah ± adalah simpangan baku, yaitu seberapa jauh hasil berubah antar-pembagian data. Selisih GraphSAGE dan MLP masih lebih kecil dari simpangan itu, jadi keduanya belum bisa dibilang berbeda. Data latih: {id.format(a.model_data.labeled)} akun terdaftar, {id.format(a.model_data.bots)} bot.
               </p>
             </div>
           </div>
         
           <div className="mt-10">
-            <PageTitle as="h2" first="Uji " accent="Temporal" sub={`Model yang dilatih pada snapshot A (29 November sampai 1 Desember) langsung dipakai menilai snapshot B (${date(m2.temporal.window.from)} sampai ${date(m2.temporal.window.to)}) tanpa pelatihan ulang. Akun baru adalah akun yang tidak muncul di snapshot A.`} />
+            <PageTitle as="h2" first="Uji " accent="Temporal" sub={`Uji temporal menguji model pada data yang lebih baru tanpa melatihnya lagi. Model yang dilatih pada snapshot A (29 November sampai 1 Desember) langsung dipakai menilai snapshot B (${date(m2.temporal.window.from)} sampai ${date(m2.temporal.window.to)}). Akun baru adalah akun yang tidak muncul di snapshot A, jadi model belum pernah melihatnya.`} />
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               <Pill icon={CalendarClock} value={id.format(m2.temporal.counts.registered)} label="Akun terdaftar di snapshot B" />
               <Pill icon={UserRound} value={id.format(m2.temporal.counts.new_accounts)} label="Akun baru" />
@@ -273,7 +280,7 @@ h_e^{(2)} &= \sigma\big(W_2 h_e^{(1)} + \operatorname{AGG}\{h_p^{(1)} : p\in N(e
               <div className="card overflow-hidden">
                 <table className="w-full text-left text-[14px]">
                   <thead className="bg-royal text-white">
-                    <tr><th className="px-4 py-3 font-bold">Model</th><th className="px-4 py-3 font-bold">PR-AUC baru</th><th className="px-4 py-3 font-bold">ROC-AUC baru</th></tr>
+                    <tr><th className="px-4 py-3 font-bold">Model</th><th className="px-4 py-3 font-bold">PR-AUC akun baru</th><th className="px-4 py-3 font-bold">ROC-AUC akun baru</th></tr>
                   </thead>
                   <tbody>
                     {models.map((m) => (
@@ -286,14 +293,14 @@ h_e^{(2)} &= \sigma\big(W_2 h_e^{(1)} + \operatorname{AGG}\{h_p^{(1)} : p\in N(e
                   </tbody>
                 </table>
                 <p className="border-t border-line px-4 py-4 text-[13px] leading-relaxed text-slate">
-                  Pada semua akun, hasil dua minggu kemudian hampir sama dengan evaluasi awal. Akun baru jauh lebih sulit karena bot hanya 0,3% di antaranya, dan di sini SIGN serta GraphSAGE sedikit lebih baik daripada MLP.
+                  Pada semua akun, hasil dua minggu kemudian hampir sama dengan evaluasi awal. Akun baru jauh lebih sulit karena bot hanya 0,3% di antaranya, sehingga menebak asal hanya mendapat PR-AUC sekitar 0,003. Pada kelompok ini SIGN dan GraphSAGE sedikit lebih baik daripada MLP.
                 </p>
               </div>
             </div>
           </div>
         </Section>
 
-        <Section first="Degree " accent="Tertinggi" lead="Jumlah editor berbeda yang menyunting halaman itu selama periode snapshot.">
+        <Section first="Degree " accent="Tertinggi" lead="Halaman yang disunting oleh editor berbeda paling banyak selama periode snapshot. Angka di kiri adalah degree halaman, yaitu jumlah editor tersebut.">
           <ol className="card divide-y divide-line overflow-hidden">
             {a.top_pages.map((p) => {
               const [wiki, title] = p.key.split("|");

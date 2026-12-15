@@ -12,10 +12,10 @@ const TEAM = [
 ];
 
 const STEPS = [
-  { icon: Radio, title: "Stream suntingan", text: "Browser kamu tersambung langsung ke Wikimedia EventStreams, sekitar 20 suntingan per detik dari ratusan wiki." },
-  { icon: Network, title: "Graf bergulir", text: "Setiap suntingan menambah node editor, node halaman, dan edge di antaranya. Graf menyimpan beberapa ratus suntingan terakhir." },
-  { icon: Database, title: "Snapshot Neo4j", text: "Untuk melatih model, suntingan selama sekitar dua hari disimpan di Neo4j sebagai graf properti." },
-  { icon: ScanSearch, title: "Skor GraphSAGE", text: "Model menilai setiap akun terdaftar dari fitur perilakunya serta halaman dan co-editor di sekitarnya." },
+  { icon: Radio, title: "Aliran suntingan", text: "Browser tersambung langsung ke EventStreams, layanan Wikimedia yang mengirim setiap suntingan saat itu juga. Isinya sekitar 20 suntingan per detik dari ratusan wiki." },
+  { icon: Network, title: "Graf bergulir", text: "Setiap suntingan menambah titik (node) editor, titik halaman, dan garis (edge) di antaranya. Graf hanya menyimpan beberapa ratus suntingan terakhir, jadi bagian lama terus diganti yang baru." },
+  { icon: Database, title: "Snapshot Neo4j", text: "Untuk melatih model, suntingan selama sekitar dua hari disimpan sebagai snapshot (potongan data pada rentang waktu tertentu) di Neo4j, basis data khusus graf." },
+  { icon: ScanSearch, title: "Skor GraphSAGE", text: "GraphSAGE adalah GNN, jenis model yang menebak sebuah node sambil melihat node di sekitarnya. Setiap akun terdaftar diberi skor P(bot) dari 0 sampai 1, dilihat dari perilakunya, halaman yang ia sunting, dan editor lain di halaman yang sama." },
 ];
 
 export default function TentangPage() {
@@ -24,7 +24,7 @@ export default function TentangPage() {
       <Blobs variant="a" />
       <div className="mx-auto max-w-[1360px] px-5 md:px-8">
         <header className="pt-10 md:pt-14">
-          <PageTitle first="Cara Kerja " accent="WikiGraph" sub="Proyek mata kuliah Graf Sains Data. Kami ingin tahu apakah struktur graf editor dan halaman membantu mengenali akun bot di Wikimedia, termasuk bot yang tidak memakai flag resmi." />
+          <PageTitle first="Cara Kerja " accent="WikiGraph" sub="Proyek mata kuliah Graf Sains Data. Kami ingin tahu apakah struktur graf editor dan halaman membantu mengenali akun bot di Wikimedia, termasuk bot yang tidak memakai flag bot. Bot di sini berarti akun yang menyunting otomatis lewat program, dan flag bot adalah tanda resmi dari Wikimedia untuk akun semacam itu." />
         </header>
 
         <section className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
@@ -60,8 +60,8 @@ export default function TentangPage() {
             <span className="bubble bubble-white h-14 w-14"><TriangleAlert size={24} aria-hidden /></span>
             <div className="max-w-3xl space-y-3 text-[15px] leading-relaxed text-blue-50/90">
               <h2 className="font-display text-[26px] font-extrabold text-white">Batasan yang perlu diketahui</h2>
-              <p>Skor P(bot) berasal dari snapshot, sedangkan feed dan graf di halaman Live berjalan langsung. Akun yang baru muncul setelah snapshot ditandai &ldquo;belum dinilai&rdquo;.</p>
-              <p>Label latih memakai flag bot Wikimedia ditambah akun tanpa flag yang namanya jelas bot. Manusia yang memakai alat batch seperti QuickStatements masih bisa terbaca sebagai bot.</p>
+              <p>Skor P(bot) berasal dari snapshot, sedangkan daftar suntingan dan graf di halaman Live berjalan langsung. Akun yang baru muncul setelah snapshot ditandai &ldquo;belum dinilai&rdquo;.</p>
+              <p>Label latih (jawaban benar yang dipakai untuk melatih model) diambil dari flag bot Wikimedia, ditambah akun tanpa flag yang namanya jelas bot. Manusia yang memakai alat penyunting massal seperti QuickStatements masih bisa terbaca sebagai bot.</p>
               <p>Akun anonim (alamat IP dan akun sementara) selalu dianggap manusia dan tidak dinilai model.</p>
             </div>
           </div>

@@ -99,7 +99,7 @@ function Lookup({ scores, editsByUser, value, setValue }: { scores: Scores | nul
   const labelText = row ? (row[1] === 1 ? "Label: bot menurut flag Wikimedia" : row[1] === 2 ? "Label: bot menurut nama akun" : "Label: manusia") : "";
   return (
     <div>
-      <CardHead icon={Search} title="Cek akun" sub="Ketik username persis, atau klik nama di feed maupun di graf." />
+      <CardHead icon={Search} title="Cek akun" sub="Ketik username persis, atau klik nama di daftar suntingan maupun di graf." />
       <label htmlFor="lookup" className="sr-only">Username</label>
       <div className="mt-4 flex items-center gap-2 rounded-2xl border border-line bg-pale/60 px-4 focus-within:border-royal focus-within:bg-white">
         <Search size={16} className="text-slate" aria-hidden />
@@ -108,7 +108,7 @@ function Lookup({ scores, editsByUser, value, setValue }: { scores: Scores | nul
       </div>
       {value && !scores && <p className="mt-3 text-[14px] text-slate">Skor model masih dimuat.</p>}
       {value && scores && !row && (
-        <p className="mt-3 text-[14px] text-slate">Akun ini tidak ada di snapshot model. Biasanya karena akunnya baru muncul setelah snapshot dibuat.</p>
+        <p className="mt-3 text-[14px] text-slate">Akun ini tidak ada di snapshot yang dinilai model. Biasanya karena akunnya baru aktif setelah data itu diambil.</p>
       )}
       {row && (
         <div className="mt-4 rounded-2xl bg-pale p-4">
@@ -119,7 +119,7 @@ function Lookup({ scores, editsByUser, value, setValue }: { scores: Scores | nul
               <div className="text-[13px] font-semibold">{isBot ? "Terdeteksi bot" : "Terlihat seperti manusia"}</div>
             </div>
           </div>
-          <p className="mt-2 text-[12.5px] text-slate">P(bot) dari GraphSAGE, ambang {scores!.threshold.toFixed(2)}. {labelText}.</p>
+          <p className="mt-2 text-[12.5px] text-slate">P(bot) dari GraphSAGE, sejenis GNN (model yang menilai akun sambil melihat halaman dan editor di sekitarnya). Akun dianggap bot bila skornya melewati ambang {scores!.threshold.toFixed(2)}. {labelText}.</p>
           <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
             {[["edit", row[2]], ["halaman", row[3]], ["wiki", row[4]]].map(([k, v]) => (
               <div key={k as string} className="rounded-xl bg-white py-2">
@@ -184,23 +184,23 @@ export default function LiveDashboard() {
       <Blobs />
       <div className="mx-auto max-w-[1360px] px-5 pb-6 md:px-8">
         <section className="relative pt-10 md:pt-14">
-          <PageTitle first="Graf suntingan " accent="Wikimedia" rest=", langsung dari stream"
-            sub="Setiap suntingan menambah sisi baru antara editor dan halaman. Bot ditandai oranye, baik dari flag resmi maupun dari skor model GraphSAGE." />
-          <HandNote text="Bintang oranye itu bot!" dir="down" className="absolute bottom-[-84px] right-[29%] z-10 hidden lg:block" />
+          <PageTitle first="Graf suntingan " accent="Wikimedia" rest=", langsung saat terjadi"
+            sub="Suntingan masuk lewat EventStreams, layanan Wikimedia yang mengirim setiap suntingan saat itu juga. Editor dan halaman digambar sebagai titik (node), dan setiap suntingan menjadi garis (edge) di antara keduanya. Bot, yaitu akun yang menyunting otomatis lewat program, ditandai oranye. Tandanya diambil dari flag bot (tanda resmi dari Wikimedia) atau dari skor model GraphSAGE." />
+          <HandNote text="Titik oranye itu bot!" dir="down" className="absolute bottom-[-84px] right-[29%] z-10 hidden lg:block" />
         </section>
 
         <section className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="hero-grad relative overflow-hidden rounded-[28px] shadow-[0_30px_60px_-30px_rgba(16,41,109,0.8)]">
             <div className="grid grid-cols-2 gap-3 p-5 md:grid-cols-4 md:p-6">
               <GlassStat icon={Gauge} value={snap.perSecond.toFixed(1)} label="suntingan per detik" />
-              <GlassStat icon={UserRound} value={fmt.format(snap.windowStats.editors)} label="editor di jendela" />
+              <GlassStat icon={UserRound} value={fmt.format(snap.windowStats.editors)} label="editor di graf saat ini" />
               <GlassStat icon={FileText} value={fmt.format(snap.windowStats.pages)} label="halaman" />
               <GlassStat icon={Bot} value={fmt.format(snap.windowStats.flagBots + modelBots)} label="akun bot" orange />
             </div>
             <div className="flex flex-wrap items-center gap-2 px-5 md:px-6">
               {SCOPES.map((s) => <Chip key={s.id} active={scope === s.id} onClick={() => setScope(s.id)}>{s.label}</Chip>)}
               <span className="mx-1 h-5 w-px bg-white/20" aria-hidden />
-              {WINDOWS.map((w) => <Chip key={w} active={windowSize === w} onClick={() => setWindowSize(w)}>{w} edit</Chip>)}
+              {WINDOWS.map((w) => <Chip key={w} active={windowSize === w} onClick={() => setWindowSize(w)}>{w} suntingan</Chip>)}
               <button type="button" onClick={() => setPaused((p) => !p)}
                 className="ml-auto flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold text-white hover:bg-white/20">
                 {paused ? <Play size={14} aria-hidden /> : <Pause size={14} aria-hidden />}{paused ? "Lanjutkan" : "Jeda graf"}
@@ -219,17 +219,17 @@ export default function LiveDashboard() {
           <aside className="card flex max-h-[780px] flex-col">
             <div className="border-b border-line p-5">
               <CardHead icon={Activity} title="Suntingan terbaru"
-                sub={error ? "Skor model gagal dimuat, warna hanya memakai flag Wikimedia." : scores ? `Skor P(bot) dari snapshot ${snapDate}` : "Memuat skor model..."} />
+                sub={error ? "Skor model gagal dimuat, jadi warna hanya memakai flag bot Wikimedia." : scores ? `Angka di kanan adalah P(bot), skor 0 sampai 1 dari model (makin besar, makin mungkin bot). Dihitung dari snapshot, yaitu potongan data per ${snapDate}.` : "Memuat skor model..."} />
             </div>
             <div className="flex-1 overflow-y-auto px-5">
-              {snap.feed.length === 0 ? <p className="py-6 text-[14px] text-slate">Menunggu suntingan pertama dari stream.</p> : <Feed feed={snap.feed} scores={scores} onSelect={setLookup} />}
+              {snap.feed.length === 0 ? <p className="py-6 text-[14px] text-slate">Menunggu suntingan pertama masuk.</p> : <Feed feed={snap.feed} scores={scores} onSelect={setLookup} />}
             </div>
           </aside>
         </section>
 
         <section className="mt-6 grid gap-6 lg:grid-cols-3">
           <div className="card p-6">
-            <CardHead icon={Sparkles} title="Suntingan per menit" sub="Semua wiki, dipisah berdasarkan flag bot." />
+            <CardHead icon={Sparkles} title="Suntingan per menit" sub="Semua wiki, dipisah menurut ada atau tidaknya flag bot." />
             {chart.length < 2 ? (
               <p className="mt-4 text-[14px] text-slate">Grafik mulai terisi setelah dua menit penuh sejak halaman dibuka.</p>
             ) : (
@@ -248,7 +248,7 @@ export default function LiveDashboard() {
           </div>
 
           <div className="card p-6">
-            <CardHead icon={Flame} title="Halaman paling ramai" sub="Degree centrality: jumlah editor berbeda dalam 10 menit terakhir." orange />
+            <CardHead icon={Flame} title="Halaman paling ramai" sub="Diurutkan menurut degree centrality, yaitu banyaknya editor berbeda yang menyunting halaman itu dalam 10 menit terakhir." orange />
             {snap.trending.length === 0 ? (
               <p className="mt-4 text-[14px] text-slate">Belum ada halaman yang disunting dua orang atau lebih sejak halaman ini dibuka. Daftar terisi dalam beberapa menit.</p>
             ) : (

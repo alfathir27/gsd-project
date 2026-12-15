@@ -14,3 +14,8 @@ wikigraph-web/out/
 .env*
 .DS_Store
 ~$*
+
+# distribution bundle and demo data (large, rebuilt by export_demo_subset.py)
+GSD_2024C_11_WikiGraph.zip
+neo4j_demo/import/*.csv
+neo4j_demo/*.dump

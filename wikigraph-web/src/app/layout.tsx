@@ -10,7 +10,7 @@ const hand = Caveat({ variable: "--font-hand", subsets: ["latin"], weight: ["600
 
 export const metadata: Metadata = {
   title: "WikiGraph Live",
-  description: "Graf editor dan halaman Wikimedia yang terbentuk dari suntingan secara langsung, lengkap dengan skor bot dari model GraphSAGE.",
+  description: "Dashboard yang menggambar graf editor dan halaman Wikimedia dari suntingan yang masuk saat itu juga, dengan skor kemungkinan bot dari model GraphSAGE.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

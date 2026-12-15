@@ -19,7 +19,7 @@ F = {
  "jacc": r"""J(p_2,p_4)=\frac{|N(p_2)\cap N(p_4)|}{|N(p_2)\cup N(p_4)|}
   =\frac{|\{e_1,e_2\}\cap\{e_2,e_3\}|}{|\{e_1,e_2,e_3\}|}=\frac{1}{3}""",
  "density": r"""\rho=\frac{|E_{\texttt{EDITED}}|}{|V_{\mathrm{editor}}|\,|V_{\mathrm{page}}|}
-  =\frac{2{,}79\times10^{6}}{78\,530\times2{,}64\times10^{6}}\approx1{,}3\times10^{-5}""",
+  =\frac{2{,}88\times10^{6}}{80\,468\times2{,}73\times10^{6}}\approx1{,}3\times10^{-5}""",
  "homo": r"""\bar{h}_c=\frac{1}{|V_c|}\sum_{v\in V_c}\frac{\big|\{u\in N(v):\,y_u=\text{bot}\}\big|}{|N(v)|}""",
  "mp": r"""\begin{aligned}
  h_p^{(1)} &= \sigma\Big(W_1\,x_p + \operatorname{AGG}\big\{x_o : o \to p\big\}\Big)\\[4pt]

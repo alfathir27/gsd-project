@@ -22,4 +22,22 @@ for off, key, col, lab in [(-w/2, "h_bot", "#ff7a45", "Akun bot"), (w/2, "h_huma
     ax.bar_label(bars, fmt="%.1f%%", fontsize=8, padding=2)
 ax.set_xticks(x, [r["wiki"] for r in rows]); ax.set_ylabel("Porsi tetangga yang bot (%)"); ax.set_ylim(0, 60); ax.legend(frameon=False, fontsize=8)
 fig.tight_layout(); fig.savefig("results/fig/homophily_wiki.png")
+# degree distribution (snapshot A, registered accounts)
+an = json.load(open("../wikigraph-web/public/data/analysis.json")); dh = an["degree_hist"]
+fig, ax = plt.subplots(figsize=(7, 3.2), dpi=200)
+x = np.arange(len(dh["labels"])); w = 0.36
+for off, key, col, lab in [(-w/2, "bot", "#ff7a45", "Akun bot"), (w/2, "human", "#2563eb", "Akun manusia")]:
+    bars = ax.bar(x + off, dh[key], w, color=col, label=lab)
+    ax.bar_label(bars, fmt="%.1f%%", fontsize=8, padding=2)
+ax.set_xticks(x, dh["labels"]); ax.set_xlabel("Degree editor (jumlah halaman berbeda yang disunting)"); ax.set_ylabel("Porsi akun (%)"); ax.set_ylim(0, 50); ax.legend(frameon=False, fontsize=8)
+fig.tight_layout(); fig.savefig("results/fig/degree_hist.png")
+# model comparison with error bars (5 splits)
+fig, ax = plt.subplots(figsize=(7, 3.2), dpi=200)
+x = np.arange(4); w = 0.26
+for off, met, col, lab in [(-w, "pr_auc", "#2563eb", "PR-AUC"), (0, "f1", "#93c5fd", "F1"), (w, "roc_auc", "#1e3a8a", "ROC-AUC")]:
+    vals = [a["models"][k][met + "_mean"] for k in keys]; err = [a["models"][k][met + "_std"] for k in keys]
+    bars = ax.bar(x + off, vals, w, yerr=err, capsize=3, color=col, label=lab, error_kw={"elinewidth": 0.8})
+    ax.bar_label(bars, fmt="%.3f", fontsize=7, padding=6)
+ax.set_xticks(x, names); ax.set_ylim(0, 1.12); ax.set_ylabel("Skor (rata-rata 5 split)"); ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.12))
+fig.tight_layout(); fig.savefig("results/fig/models.png")
 print("figs ok")

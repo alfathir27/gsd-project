@@ -1,21 +1,22 @@
-# data & environments
-wikigraph/neo4j-data/
-wikigraph/neo4j-data-b/
-wikigraph/.venv/
-wikigraph/logs/
+# data dan environment
+3_Kode/wikigraph/neo4j-data/
+3_Kode/wikigraph/neo4j-data-b/
+3_Kode/wikigraph/.venv/
+3_Kode/wikigraph/logs/
 __pycache__/
 *.pyc
 
-# web build & deps (also covered by wikigraph-web/.gitignore)
-wikigraph-web/node_modules/
-wikigraph-web/.next/
-wikigraph-web/out/
+# dependensi dan hasil build web (lihat juga 3_Kode/wikigraph-web/.gitignore)
+3_Kode/wikigraph-web/node_modules/
+3_Kode/wikigraph-web/.next/
+3_Kode/wikigraph-web/out/
 
+# lain-lain
 .env*
 .DS_Store
 ~$*
 
-# distribution bundle and demo data (large, rebuilt by export_demo_subset.py)
+# data demo Neo4j (besar, dibuat ulang dengan export_demo_subset.py)
+2_Neo4j_Demo/import/*.csv
+2_Neo4j_Demo/*.dump
 GSD_2024C_11_WikiGraph.zip
-neo4j_demo/import/*.csv
-neo4j_demo/*.dump

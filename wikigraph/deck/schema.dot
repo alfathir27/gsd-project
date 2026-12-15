@@ -1,9 +1,0 @@
-digraph S { graph [rankdir=LR, dpi=220, pad=0.3, nodesep=0.6, ranksep=1.1, bgcolor="transparent"];
- node [fontname="Arial", fontsize=13, style="filled", penwidth=0];
- edge [fontname="Arial", fontsize=11, color="#4A5568", penwidth=2, arrowsize=0.9];
- E [shape=circle, width=1.7, fixedsize=true, fillcolor="#2E86AB", fontcolor="white", label=<<b>:Editor</b><br/><font point-size="10">name, bot, anon<br/>n_edits, hours[24], …</font>>];
- P [shape=box, style="rounded,filled", width=2.0, height=1.2, fillcolor="#F2B134", fontcolor="#1B1F2A", label=<<b>:Page</b><br/><font point-size="10">key = wiki|judul<br/>namespace, n_edits</font>>];
- W [shape=diamond, width=1.9, height=1.4, fixedsize=true, fillcolor="#3BB273", fontcolor="white", label=<<b>:Wiki</b><br/><font point-size="10">name</font>>];
- E -> P [label=<<b>EDITED</b><br/>count, bytes, minor<br/>first, last>];
- P -> W [label=<<b>IN_WIKI</b>>];
-}

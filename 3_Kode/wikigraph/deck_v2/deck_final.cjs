@@ -91,10 +91,11 @@ const row = (s, x, y, w, ic, title, cap, v = "soft") => {
 // stat pill: icon + small label + big value
 const pill = (s, x, y, w, ic, label, value, sub, v = "blue") => {
   card(s, x, y, w, 1.15);
-  icon(s, ic, x + 0.2, y + 0.2, 0.75, v);
-  txt(s, label, { x: x + 1.1, y: y + 0.14, w: w - 1.25, h: 0.28, fontSize: 11, color: C.text2 });
-  txt(s, value, { x: x + 1.1, y: y + 0.4, w: w - 1.25, h: 0.42, fontSize: 22, bold: true, color: C.text1, fontFace: THEME.headFontFace });
-  if (sub) txt(s, sub, { x: x + 1.1, y: y + 0.8, w: w - 1.25, h: 0.28, fontSize: 11, color: C.text2 });
+  if (ic) icon(s, ic, x + 0.2, y + 0.2, 0.75, v);
+  const tx = ic ? x + 1.1 : x + 0.3, tw = ic ? w - 1.25 : w - 0.45;
+  txt(s, label, { x: tx, y: y + 0.14, w: tw, h: 0.28, fontSize: 11, color: C.text2 });
+  txt(s, value, { x: tx, y: y + 0.4, w: tw, h: 0.42, fontSize: 22, bold: true, color: C.text1, fontFace: THEME.headFontFace });
+  if (sub) txt(s, sub, { x: tx, y: y + 0.8, w: tw, h: 0.28, fontSize: 11, color: C.text2 });
 };
 const codeCard = (s, x, y, w, h, lines, title) => {
   card(s, x, y, w, h, { fill: { color: "0F1E45" }, line: { type: "none" } });
@@ -127,7 +128,7 @@ s.addText("Deteksi akun bot secara realtime pada jaringan editor-halaman Wikimed
 icon(s, "network", M, 0.55, 0.62, "white");
 txt(s, "WikiGraph", { x: M + 0.75, y: 0.58, w: 3, h: 0.3, fontSize: 15, bold: true, color: C.background1, fontFace: THEME.headFontFace });
 txt(s, "Graf untuk deteksi bot", { x: M + 0.75, y: 0.88, w: 3, h: 0.25, fontSize: 10.5, color: C.accent3 });
-imgH(s, "hero_network.png", 6.9, 0.7, 6.3);
+imgH(s, "cover_live.png", 6.9, 1.0, 5.6);
 icon(s, "users", M, 5.95, 0.55, "white");
 txt(s, "Dipresentasikan oleh\nKelompok 11 | Kelas 2024C", { x: M + 0.7, y: 5.95, w: 3.3, h: 0.6, fontSize: 12, color: C.background1 });
 icon(s, "graduate", M + 4.2, 5.95, 0.55, "white");
@@ -136,7 +137,7 @@ s.addNotes("Selamat pagi. Kami Kelompok 11 dari kelas 2024C. Proyek kami bernama
 
 
 // TIM
-s = slide("LIGHT_C", "Pembuka", two("Tim ", "Kami"), "Kelompok 11 | Kelas 2024C | S1 Sains Data Unesa");
+s = slide("LIGHT_C", "Pembuka", two("Anggota ", "Kelompok"), "Kelompok 11 | Kelas 2024C | S1 Sains Data Unesa");
 [["MH", "M. Habiburrohman\nAl-Fathir", "24031554145"], ["MA", "Muhammad Habib Nur Aiman", "24031554142"],
  ["MF", "Muhamad Fadly Syaifullah", "24031554173"], ["AD", "Anggoro Daru Prasetyo", "24031554070"]].forEach(([ini, nm, nim], i) => {
   const x = M + i * 3.05;
@@ -153,11 +154,11 @@ txt(s, "Mata kuliah Graf Sains Data, Semester Gasal 2026/2027", { x: M + 0.85, y
 s.addNotes("Kami berempat: Habiburrohman, Habib, Fadly, dan Anggoro.");
 
 // 2 PENGANTAR
-s = slide("LIGHT_A", "Pembuka", two("Apa itu ", "WikiGraph?"), "Sistem graf realtime untuk mengenali akun bot di Wikimedia");
+s = slide("LIGHT_A", "Pembuka", two("Gambaran ", "Proyek"), "Graf suntingan Wikimedia untuk mengenali akun bot");
 txt(s, [
   { text: "Kami membangun ", options: {} }, { text: "graf editor dan halaman", options: { bold: true } },
-  { text: " dari setiap suntingan Wikipedia, Wikidata, dan Commons yang terjadi ", options: {} }, { text: "detik ini juga", options: { bold: true } },
-  { text: ". Graf adalah jaringan titik dan garis. Dari graf itu kami melatih GNN, model yang belajar dari hubungan antar-akun, untuk menebak apakah sebuah akun bot atau manusia.", options: {} },
+  { text: " dari suntingan Wikipedia, Wikidata, dan Commons yang masuk lewat ", options: {} }, { text: "EventStreams", options: { bold: true } },
+  { text: ". Dari graf itu kami melatih GNN untuk menebak apakah sebuah akun bot atau manusia. Skor bot dihitung per snapshot.", options: {} },
 ], { x: M, y: 2.15, w: 7.4, h: 1.2, fontSize: 16, color: C.text2 });
 [["stream", "Stream\nRealtime", "~20 edit/detik"], ["db", "Graph\nDatabase", "Neo4j + Cypher"], ["gnn", "Graph Neural\nNetwork", "PyTorch Geometric"], ["dash", "Dashboard\nLive", "Next.js"]].forEach(([ic, t, c], i) => {
   const x = M + i * 1.95;
@@ -173,20 +174,20 @@ s.addNotes("Setiap kali ada orang menyunting Wikipedia, Wikidata, atau Commons, 
 
 // 3 MASALAH
 pres.addSection({ title: "Masalah" });
-s = slide("LIGHT_B", "Masalah", two("Apa ", "Masalahnya?"), "Bot mengerjakan banyak suntingan Wikipedia, tetapi tandanya tidak lengkap");
+s = slide("LIGHT_B", "Masalah", two("Latar ", "Belakang"), "Bot mengerjakan banyak suntingan Wikipedia, tetapi tandanya tidak lengkap");
 [["flag", "Flag bot tidak lengkap", "Bot anti-vandalisme seperti ClueBot NG sengaja menyunting tanpa flag."],
  ["user", "Manusia yang mirip bot", "Pengguna alat penyunting massal (QuickStatements, AWB) bisa menyunting ribuan kali dalam beberapa menit."],
- ["eye", "Mengaburkan analisis", "Statistik kontributor dan sistem moderasi otomatis (ORES) jadi kurang akurat [3]."],
+ ["eye", "Mengaburkan analisis", "Statistik kontributor ikut tercampur bila suntingan bot tidak dipisahkan."],
  ["mask", "Fitur akun mudah disamarkan", "Deteksi yang hanya melihat ciri satu akun mudah dikelabui [4]."]].forEach(([ic, t, c], i) => row(s, M, 2.2 + i * 1.02, 6.6, ic, t, c));
-pill(s, 7.75, 2.2, 5.0, "robot", "Aktivitas Wikipedia bahasa Inggris", "~10%", "dilakukan oleh bot [1]", "orange");
-pill(s, 7.75, 3.5, 5.0, "fire", "Di bagian tertentu (Wikidata)", "hingga 88%", "aktivitas dilakukan bot [1]", "orange");
+pill(s, 7.75, 2.2, 5.0, null, "Aktivitas Wikipedia bahasa Inggris", "~10%", "dilakukan oleh bot [1]", "orange");
+pill(s, 7.75, 3.5, 5.0, null, "Di bagian tertentu (Wikidata)", "hingga 88%", "aktivitas dilakukan bot [1]", "orange");
 handTip(s, "hand_problem.png", 10.25, 5.66, 0.95);
 card(s, 7.75, 5.7, 5.0, 0.9, { fill: { color: X.accent1 }, line: { type: "none" } });
 txt(s, "Flag saja tidak cukup untuk memisahkan bot dari manusia.", { x: 8.0, y: 5.7, w: 4.6, h: 0.9, fontSize: 15, bold: true, color: C.background1, valign: "middle" });
-s.addNotes("Bot di sini artinya akun yang menyunting otomatis lewat program. Sekitar sepuluh persen aktivitas Wikipedia bahasa Inggris dikerjakan bot, dan di beberapa bagian angkanya sampai 88 persen. Wikimedia punya tanda resmi untuk bot yang disebut flag bot, tetapi tanda ini tidak selalu dipakai. Ada bot yang sengaja berjalan tanpa flag, dan ada manusia yang memakai alat penyunting massal sampai terlihat seperti bot.");
+s.addNotes("Sekitar sepuluh persen aktivitas Wikipedia bahasa Inggris dikerjakan bot, dan di beberapa bagian angkanya sampai 88 persen. Wikimedia punya tanda resmi untuk bot yang disebut flag bot, tetapi tanda ini tidak selalu dipakai. Ada bot yang sengaja berjalan tanpa flag, dan ada manusia yang memakai alat penyunting massal sampai terlihat seperti bot.");
 
 // 4 SOLUSI
-s = slide("LIGHT_A", "Masalah", two("Solusi ", "Kami"), "Graf, model GNN, dan data terbaru dalam satu sistem");
+s = slide("LIGHT_A", "Masalah", two("Pendekatan ", "Proyek"), "Graf, model GNN, dan data terbaru dalam satu sistem");
 [["network", "Graf heterogen di Neo4j", "Editor, halaman, dan wiki disimpan sebagai titik, suntingan sebagai garis."],
  ["gnn", "Menebak bot dengan GNN", "Tiga model graf dibandingkan dengan MLP yang tidak melihat graf."],
  ["dash", "Dashboard realtime", "Skor bot, halaman ramai, dan graf yang terus bertambah."]].forEach(([ic, t, c], i) => {
@@ -219,25 +220,22 @@ txt(s, [{ text: "Tujuan: ", options: { bold: true, color: C.accent1 } }, { text:
 s.addNotes("Ada tiga pertanyaan yang ingin kami jawab. Pertama, bagaimana menyusun data suntingan menjadi graf. Kedua, apakah GNN lebih baik daripada model yang tidak melihat graf. Ketiga, bagaimana menampilkan hasilnya di dashboard dengan data terbaru.");
 
 // ISTILAH
-s = slide("LIGHT_A", "Masalah", two("Istilah ", "Penting"), "Istilah yang sering muncul di presentasi ini, dalam bahasa sederhana");
-[["Graf", "Kumpulan titik (node) yang dihubungkan garis (edge)."],
- ["Bot", "Akun yang menyunting otomatis lewat program. Flag bot = tanda resminya."],
- ["Neo4j & Cypher", "Basis data khusus graf dan bahasa query-nya, mirip SQL."],
- ["Degree", "Berapa garis yang menempel pada satu titik, misalnya berapa halaman yang disunting."],
- ["Tetangga", "Editor lain yang pernah menyunting halaman yang sama."],
- ["Homophily", "Kecenderungan titik terhubung dengan yang mirip. Kebalikannya: heterofili."],
- ["PageRank", "Skor kepentingan titik: penting kalau terhubung ke banyak titik penting."],
- ["Komunitas", "Kelompok titik yang saling terhubung rapat. Dicari dengan Louvain/Leiden."],
- ["GNN", "Model yang menebak label sebuah titik sambil melihat tetangganya."],
- ["MLP", "Model pembanding yang hanya melihat ciri akun, tanpa graf."],
- ["PR-AUC", "Nilai 0 sampai 1: seberapa baik model menemukan bot tanpa salah tuduh. Tebak asal ~0,01."],
- ["Uji temporal", "Menguji model pada data yang lebih baru tanpa melatihnya lagi."]].forEach(([t, c], i) => {
-  const col = i % 3, r = Math.floor(i / 3), x = M + col * 4.05, y = 2.05 + r * 1.17;
-  card(s, x, y, 3.85, 1.02);
-  txt(s, t, { x: x + 0.22, y: y + 0.12, w: 3.4, h: 0.3, fontSize: 14.5, bold: true, color: C.accent1, fontFace: THEME.headFontFace });
-  txt(s, c, { x: x + 0.22, y: y + 0.44, w: 3.45, h: 0.52, fontSize: 11.5, color: C.text2 });
+s = slide("LIGHT_A", "Masalah", two("Istilah ", "Khusus"), "Istilah yang artinya khusus di proyek ini");
+[["Flag bot", "Tanda resmi Wikimedia untuk akun bot. Tidak semua bot memakainya."],
+ ["EventStreams", "Layanan Wikimedia yang mengirim suntingan saat terjadi, sekitar 20 per detik."],
+ ["Snapshot A dan B", "A (29 Nov - 1 Des) untuk melatih, B (12 - 14 Des) untuk menguji."],
+ ["Co-editor", "Editor lain yang pernah menyunting halaman yang sama."],
+ ["Homophily per kelas", "Porsi tetangga yang bot, dihitung terpisah untuk bot dan manusia."],
+ ["Manusia aktif", "Akun manusia dengan lebih dari 200 suntingan."],
+ ["PR-AUC", "Seberapa baik bot ditemukan tanpa banyak salah tuduh. Tebak asal ~0,01."],
+ ["Ambang", "Batas skor untuk menyebut akun bot, dipilih dari F1 di data validasi."],
+ ["Uji temporal", "Model dari snapshot A menilai snapshot B tanpa dilatih lagi."]].forEach(([t, c], i) => {
+  const col = i % 3, r = Math.floor(i / 3), x = M + col * 4.05, y = 2.1 + r * 1.6;
+  card(s, x, y, 3.85, 1.4);
+  txt(s, t, { x: x + 0.25, y: y + 0.18, w: 3.4, h: 0.36, fontSize: 17, bold: true, color: C.accent1, fontFace: THEME.headFontFace });
+  txt(s, c, { x: x + 0.25, y: y + 0.6, w: 3.4, h: 0.7, fontSize: 13, color: C.text2 });
 });
-s.addNotes("Sebelum masuk ke isi, ini beberapa istilah yang akan sering kami sebut. Graf adalah titik dan garis. Degree adalah berapa garis yang menempel pada satu titik. Homophily adalah kecenderungan titik terhubung dengan yang mirip. PageRank adalah skor kepentingan. GNN adalah model yang melihat tetangga, sedangkan MLP hanya melihat ciri akun itu sendiri. PR-AUC adalah nilai 0 sampai 1 untuk menilai seberapa baik model menemukan bot, dan kalau menebak asal nilainya hanya sekitar 0,01.");
+s.addNotes("Beberapa istilah yang artinya khusus di proyek ini. Flag bot adalah tanda resmi dari Wikimedia. Snapshot A untuk melatih, snapshot B untuk menguji. Homophily kami hitung per kelas, yaitu porsi tetangga yang bot untuk bot dan untuk manusia. Manusia aktif artinya lebih dari 200 suntingan. PR-AUC kami pakai karena bot hanya sekitar satu persen akun, jadi menebak asal hanya dapat sekitar 0,01.");
 
 // 6 DATA
 pres.addSection({ title: "Graf" });
@@ -256,7 +254,7 @@ pill(s, M + 3.05, 4.85, 2.85, "layer", "Terkumpul", "7,2 jt edit", "2 snapshot, 
 pill(s, M + 6.1, 4.85, 2.85, "globe", "Cakupan", "635 wiki", "Wikipedia, Wikidata...");
 pill(s, M + 9.15, 4.85, 2.85, "link", "Akses", "Gratis", "tanpa API key");
 txt(s, "Setiap event: user, judul halaman, wiki, namespace, waktu, ukuran sebelum/sesudah, komentar, minor, flag bot.", { x: M, y: 6.2, w: 12, h: 0.35, fontSize: 12.5, italic: true, color: C.text2 });
-s.addNotes("Datanya dari Wikimedia EventStreams, layanan resmi yang mengirim setiap suntingan saat itu juga. Kira-kira ada 20 suntingan per detik, gratis, dan tidak perlu kunci API. Kami mengambil dua snapshot, yaitu potongan data pada rentang waktu tertentu, yang terpisah dua minggu. Snapshot A, 29 November sampai 1 Desember, berisi 3,58 juta suntingan dari 635 wiki dan dipakai untuk melatih model. Snapshot B, 12 sampai 14 Desember, berisi 3,6 juta suntingan dan hanya dipakai untuk menguji. Riwayat EventStreams hanya disimpan satu sampai dua minggu, jadi data 30 hari tidak bisa diambil mundur.");
+s.addNotes("Datanya dari Wikimedia EventStreams, layanan resmi Wikimedia. Kira-kira ada 20 suntingan per detik, gratis, dan tidak perlu kunci API. Kami mengambil dua snapshot yang terpisah dua minggu. Snapshot A, 29 November sampai 1 Desember, berisi 3,58 juta suntingan dari 635 wiki dan dipakai untuk melatih model. Snapshot B, 12 sampai 14 Desember, berisi 3,6 juta suntingan dan hanya dipakai untuk menguji. Riwayat EventStreams hanya disimpan satu sampai dua minggu, jadi data 30 hari tidak bisa diambil mundur.");
 
 // 7 DEFINISI GRAF
 s = slide("LIGHT_B", "Graf", two("Definisi ", "Graf"), "Sifat graf yang kami bangun");
@@ -356,7 +354,7 @@ txt(s, [
   { text: "Petunjuk dari graf lebih banyak datang dari posisi akun: berapa banyak dan halaman apa yang ia sunting.", options: { bullet: true, breakLine: true } },
   { text: "Karena itu model tetap memakai ciri akun itu sendiri, selain informasi tetangga (skip connection) [12].", options: { bullet: true } },
 ], { x: 7.25, y: 3.3, w: 5.15, h: 2.6, fontSize: 14, color: C.background1, paraSpaceAfter: 10 });
-s.addNotes("Homophily artinya kecenderungan titik terhubung dengan titik yang mirip. Kami cek apakah bot lebih sering bertetangga dengan bot. Tetangga di sini editor lain yang menyunting halaman yang sama. Tetangga bot rata-rata berisi 15,3 persen bot, tetapi tetangga manusia malah 19,9 persen. Keduanya jauh di atas porsi bot di semua akun yang hanya 1,1 persen. Jadi bot tidak berkumpul dengan sesama bot, dan graf seperti ini disebut heterofilik. Karena itu GNN tidak bisa sekadar meniru tetangganya, dan kami tetap memasukkan ciri akun itu sendiri ke model. Kenapa tetangga manusia malah lebih banyak bot? Karena satu bot menyunting ribuan halaman, jadi ia muncul di lingkungan banyak manusia sekaligus. Kami sengaja tidak memakai edge homophily biasa, karena dengan bot hanya satu persen, hampir semua garis menghubungkan manusia dengan manusia dan angkanya akan tinggi walaupun bot tidak berkumpul.");
+s.addNotes("Kami cek apakah bot lebih sering bertetangga dengan bot. Tetangga di sini editor lain yang menyunting halaman yang sama. Tetangga bot rata-rata berisi 15,3 persen bot, tetapi tetangga manusia malah 19,9 persen. Keduanya jauh di atas porsi bot di semua akun yang hanya 1,1 persen. Jadi bot tidak berkumpul dengan sesama bot, dan graf seperti ini disebut heterofilik. Karena itu GNN tidak bisa sekadar meniru tetangganya, dan kami tetap memasukkan ciri akun itu sendiri ke model. Kenapa tetangga manusia malah lebih banyak bot? Karena satu bot menyunting ribuan halaman, jadi ia muncul di lingkungan banyak manusia sekaligus. Kami sengaja tidak memakai edge homophily biasa, karena dengan bot hanya satu persen, hampir semua garis menghubungkan manusia dengan manusia dan angkanya akan tinggi walaupun bot tidak berkumpul.");
 
 // 14 CYPHER
 s = slide("LIGHT_C", "Analisis graf", two("Analisis di ", "Neo4j"), "Analisis graf langsung dengan query Cypher");
@@ -421,7 +419,7 @@ card(s, 8.95, 4.4, 3.75, 2.1, { fill: { color: X.accent1 }, line: { type: "none"
 icon(s, "check", 9.2, 4.65, 0.7, "white");
 txt(s, "Label", { x: 10.05, y: 4.78, w: 2.5, h: 0.4, fontSize: 16, bold: true, color: C.background1, fontFace: THEME.headFontFace });
 txt(s, "Jawaban benar untuk melatih: flag bot + akun yang namanya jelas bot (495 + 60).", { x: 9.2, y: 5.45, w: 3.3, h: 0.95, fontSize: 13, color: C.background1 });
-s.addNotes("Fitur adalah ciri akun dalam bentuk angka. Ciri editor kami kelompokkan menjadi jumlah suntingan, pola waktu, jenis suntingan, dan isi komentar. Halaman punya 13 ciri sendiri. Label adalah jawaban yang benar untuk melatih model. Label kami ambil dari flag bot ditambah 60 akun yang namanya jelas bot, dan label ini tidak pernah dijadikan fitur.");
+s.addNotes("Ciri editor kami kelompokkan menjadi jumlah suntingan, pola waktu, jenis suntingan, dan isi komentar. Halaman punya 13 ciri sendiri. Label kami ambil dari flag bot ditambah 60 akun yang namanya jelas bot, dan label ini tidak pernah dijadikan fitur.");
 
 // 18 HASIL
 pres.addSection({ title: "Hasil" });
@@ -440,7 +438,7 @@ txt(s, "Selisih dengan MLP 0,017, lebih kecil dari simpangan baku. GraphSAGE ter
 s.addNotes("Hasilnya, GraphSAGE mendapat PR-AUC 0,652. Angka setelah tanda plus minus, 0,029, menunjukkan seberapa jauh hasilnya berubah di lima pembagian data. Kami memakai PR-AUC karena bot sangat sedikit. Kalau menebak asal, PR-AUC hanya sekitar 0,01. ROC-AUC 0,957 artinya kalau diambil satu bot dan satu manusia secara acak, 95,7 persen kemungkinan bot diberi skor lebih tinggi. Selisih GraphSAGE dengan MLP sekitar 0,017, lebih kecil dari simpangan bakunya, dan kalau dilihat per pembagian, GraphSAGE menang dua kali, MLP juga dua kali. Jadi kami tidak mengklaim GraphSAGE pasti lebih baik. Graf membantu, tetapi sedikit, sesuai temuan homophily tadi. Model ini dilatih pada keadaan database 1 Desember pukul 09.02 WIB, saat collector masih berjalan, jadi jumlah akunnya sedikit lebih kecil daripada angka di slide struktur graf. Pengaturan lengkapnya ada di slide lampiran.");
 
 // 19 TEMUAN
-s = slide("LIGHT_B", "Hasil", two("Temuan ", "Menarik"), "Pola yang tidak tertangkap label resmi");
+s = slide("LIGHT_B", "Hasil", two("Analisis ", "Kesalahan"), "Akun yang skornya tidak sesuai label resmi");
 [["robot", "60 bot tanpa flag", "orange", ["Model memberi skor tinggi pada akun tanpa flag, misalnya ClueBot NG, InteGraalityBot, KrinkleBot.", "Awalnya terhitung salah tuduh, padahal labelnya yang kurang.", "Label dibersihkan dengan satu aturan nama untuk semua akun (kebijakan bot Wikipedia): 495 flag + 60 nama."]],
  ["user", "Manusia semi-otomatis", "blue", ["Pengguna alat penyunting massal membuat ribuan suntingan sekaligus dan sempat ditebak bot.", "Ciri komentar (tanda alat massal) dan pola waktu ditambahkan untuk memisahkan mereka dari bot.", "Diukur khusus: manusia >200 suntingan yang salah ditebak bot."]]].forEach(([ic, t, v, items], i) => {
   const x = M + i * 6.15;
@@ -465,7 +463,7 @@ s.addTable([[th("Metode"), th("Modularity Q", "right"), th("Komunitas", "right")
   ["Louvain", ...["0,804", "2.198", "6.473", "0"].map((v) => ({ text: v, options: { align: "right" } }))],
   ["Leiden", ...["0,808", "2.217", "7.478", "0"].map((v) => ({ text: v, options: { align: "right", bold: true, color: C.accent1 } }))]],
   { x: 5.35, y: 2.35, w: 7.1, colW: [1.5, 1.55, 1.35, 1.25, 1.45], rowH: 0.5, fontSize: 13, color: C.text1, border: { type: "solid", pt: 0.5, color: "E3ECFB" }, fill: { color: C.background1 }, valign: "middle", objectName: "community_table" });
-txt(s, "Modularity 0 sampai 1, di atas 0,3 sudah jelas. Delapan komunitas terbesar mengikuti wiki (enwiki, dewiki, eswiki, frwiki, trwiki, Commons), porsi botnya 0,4% sampai 4%.", { x: 5.35, y: 4.0, w: 7.1, h: 0.7, fontSize: 12.5, color: C.text2 });
+txt(s, "Modularity di atas 0,3 biasanya sudah dianggap jelas. Delapan komunitas terbesar mengikuti wiki (enwiki, dewiki, eswiki, frwiki, trwiki, Commons), porsi botnya 0,4% sampai 4%.", { x: 5.35, y: 4.0, w: 7.1, h: 0.7, fontSize: 12.5, color: C.text2 });
 card(s, 5.1, 5.05, 7.6, 1.55, { fill: { color: X.accent4 }, line: { type: "none" } });
 icon(s, "users", 5.35, 5.3, 0.75, "white");
 txt(s, "Bot tidak punya komunitas sendiri", { x: 6.3, y: 5.25, w: 6.2, h: 0.4, fontSize: 16, bold: true, color: C.background1, fontFace: THEME.headFontFace });
@@ -480,16 +478,16 @@ pill(s, 8.25, 2.1, 4.45, "chart", "GraphSAGE, semua akun di B", "0,650", "PR-AUC
 pill(s, 8.25, 3.45, 4.45, "user", "Akun baru (23.780, 75 bot)", "~0,32", "PR-AUC, ~100 kali tebak asal", "orange");
 pill(s, 8.25, 4.8, 4.45, "target", "ROC-AUC akun baru", "0,90 sampai 0,94", "SIGN dan GraphSAGE di atas MLP");
 txt(s, "Bot baru hanya 75 akun, jadi selisih antarmodel di akun baru belum bisa dianggap pasti.", { x: 8.25, y: 6.1, w: 4.45, h: 0.5, fontSize: 11.5, italic: true, color: C.text2 });
-s.addNotes("Uji temporal artinya menguji model pada data yang lebih baru tanpa melatihnya lagi. Model dari data akhir November kami pakai langsung untuk data dua minggu kemudian. Pada semua akun, PR-AUC GraphSAGE 0,650, sama dengan hasil awal. Tetapi angka itu terbantu akun lama yang sudah pernah dilihat model. Yang paling jujur adalah akun baru: PR-AUC turun ke sekitar 0,32, masih sekitar seratus kali lebih baik daripada menebak asal. Di akun baru, SIGN dan GraphSAGE sedikit di atas MLP. Bot barunya hanya 75 akun, jadi selisih ini belum pasti.");
+s.addNotes("Model dari data akhir November kami pakai langsung untuk data dua minggu kemudian. Pada semua akun, PR-AUC GraphSAGE 0,650, sama dengan hasil awal. Tetapi angka itu terbantu akun lama yang sudah pernah dilihat model. Ukuran yang lebih adil adalah akun baru: PR-AUC turun ke sekitar 0,32, masih sekitar seratus kali lebih baik daripada menebak asal. Di akun baru, SIGN dan GraphSAGE sedikit di atas MLP. Bot barunya hanya 75 akun, jadi selisih ini belum pasti.");
 
 // 22 DASHBOARD
 s = slide("LIGHT_C", "Hasil", two("Dashboard ", "Realtime"), "Situs Next.js | browser membaca EventStreams langsung | skor bot dari GraphSAGE");
 card(s, M, 2.1, 7.6, 4.5);
 img(s, "res_dashboard.png", M + 0.2, 2.3, 7.2);
-[["play", "Graf live", "edge baru tiap suntingan, bot oranye"], ["search", "Cek akun", "skor bot (0 sampai 1) untuk 75.934 akun"], ["fire", "Halaman ramai", "halaman dengan editor terbanyak"], ["chart", "Analisis", "semua hasil di laporan"]].forEach(([ic, t, c], i) => row(s, 8.55, 2.15 + i * 0.95, 4.2, ic, t, c));
+[["play", "Graf live", "edge baru tiap suntingan, bot oranye"], ["search", "Cek akun", "skor bot (0 sampai 1) untuk 75.934 akun"], ["diagram", "Filter & atribut", "pilih node, klik garis untuk count dan byte"], ["chart", "Analisis", "semua hasil di laporan"]].forEach(([ic, t, c], i) => row(s, 8.55, 2.15 + i * 0.95, 4.2, ic, t, c));
 card(s, 8.55, 5.95, 4.15, 0.65, { fill: { color: X.accent1 }, line: { type: "none" } });
 txt(s, "Demo: localhost:3210", { x: 8.75, y: 5.95, w: 3.8, h: 0.65, fontSize: 15, bold: true, color: C.background1, valign: "middle" });
-s.addNotes("Ini dashboard-nya. Situsnya statis sehingga bisa dihosting gratis, dan browser pengunjung langsung tersambung ke EventStreams. Setiap suntingan menambah garis baru di graf, dan akun bot ditandai oranye, baik dari flag resmi maupun dari skor GraphSAGE. Skor bot bernilai 0 sampai 1, makin besar makin mungkin bot. Ada pencarian akun, daftar halaman teramai, dan halaman analisis berisi semua hasil tadi. Perlu kami jelaskan, yang realtime adalah aliran data dan grafnya. Skor bot dihitung per snapshot karena hosting gratis tidak bisa menjalankan model. Kalau Neo4j dan model berjalan di komputer yang sama, kode scorer.py bisa menilai satu akun langsung dari subgraf dua langkah di sekitarnya. Kalau waktunya cukup, kami demo langsung.");
+s.addNotes("Ini dashboard-nya. Situsnya statis sehingga bisa dihosting gratis, dan browser pengunjung langsung tersambung ke EventStreams. Setiap suntingan menambah garis baru di graf, dan akun bot ditandai oranye, baik dari flag resmi maupun dari skor GraphSAGE. Skor bot bernilai 0 sampai 1, makin besar makin mungkin bot. Jenis node bisa dipilih lewat ceklis, dan setiap titik atau garis bisa diklik untuk melihat atributnya, misalnya berapa kali sebuah halaman disunting oleh editor itu. Ada juga pencarian akun, penjelasan fitur model, dan halaman analisis berisi semua hasil tadi. Perlu kami jelaskan, yang realtime adalah aliran data dan grafnya. Skor bot dihitung per snapshot karena hosting gratis tidak bisa menjalankan model. Kalau Neo4j dan model berjalan di komputer yang sama, kode scorer.py bisa menilai satu akun langsung dari subgraf dua langkah di sekitarnya. Kalau waktunya cukup, kami demo langsung.");
 
 // 21 RPS
 pres.addSection({ title: "Penutup" });
@@ -531,7 +529,7 @@ const sar = [
   "Perbarui skor dashboard otomatis setiap hari.",
 ];
 txt(s, sar.map((t, k) => ({ text: t, options: { bullet: true, breakLine: k < sar.length - 1 } })), { x: 8.1, y: 3.05, w: 4.35, h: 3.4, fontSize: 13.5, color: C.background1, paraSpaceAfter: 7 });
-s.addNotes("Kesimpulannya, suntingan Wikimedia bisa disusun menjadi graf di Neo4j. Bot berada di posisi penting tetapi tidak membentuk kelompok sendiri. Karena itu GraphSAGE memang terbaik, tetapi hanya sedikit di atas MLP. Dua minggu kemudian hasilnya tetap, dan pada akun baru model graf sedikit lebih tahan. Saran kami: menambah hubungan seperti revert, mengumpulkan data lebih lama, memeriksa label, dan memperbarui skor secara otomatis.");
+s.addNotes("Suntingan Wikimedia bisa disusun menjadi graf di Neo4j. Bot berada di posisi penting, tetapi tidak berkumpul dengan sesama bot, jadi informasi tetangga hanya sedikit membantu. GraphSAGE terbaik, tetapi selisihnya dengan MLP kecil. Dua minggu kemudian hasilnya tetap, dan pada akun baru model graf sedikit lebih tahan. Saran kami: menambah hubungan seperti revert, mengumpulkan data lebih lama, memeriksa label, dan memperbarui skor secara otomatis.");
 
 // 23 REFERENSI
 s = slide("LIGHT_C", "Penutup", two("Referensi ", "Utama"), "Daftar lengkap 20 pustaka (IEEE) ada di laporan Hasil Project");
@@ -562,7 +560,7 @@ s.addText("Graf editor-halaman Wikimedia + GNN + Neo4j untuk deteksi bot secara 
 icon(s, "network", M, 0.55, 0.62, "white");
 txt(s, "WikiGraph", { x: M + 0.75, y: 0.58, w: 3, h: 0.3, fontSize: 15, bold: true, color: C.background1, fontFace: THEME.headFontFace });
 txt(s, "Graf untuk deteksi bot", { x: M + 0.75, y: 0.88, w: 3, h: 0.25, fontSize: 10.5, color: C.accent3 });
-imgH(s, "hero_network.png", 7.3, 0.55, 4.9);
+imgH(s, "cover_live.png", 7.3, 0.8, 4.4);
 [["users", "Kelompok 11 | Kelas 2024C"], ["graduate", "S1 Sains Data | Universitas Negeri Surabaya"], ["globe", "Data: stream.wikimedia.org"]].forEach(([ic, t], i) => {
   icon(s, ic, M, 5.45 + i * 0.6, 0.48, "white");
   txt(s, t, { x: M + 0.65, y: 5.47 + i * 0.6, w: 5.5, h: 0.45, fontSize: 13, color: C.background1, valign: "middle" });
@@ -573,7 +571,7 @@ s.addNotes("Terima kasih. Silakan kalau ada pertanyaan, atau kami bisa lanjut ke
 
 // LAMPIRAN A: PENGATURAN EKSPERIMEN
 pres.addSection({ title: "Lampiran" });
-s = slide("LIGHT_A", "Lampiran", two("Lampiran: ", "Pengaturan Eksperimen"), "Cadangan untuk tanya jawab | semua angka dari models/metrics.json");
+s = slide("LIGHT_A", "Lampiran", two("Lampiran: ", "Pengaturan Eksperimen"), "Pengaturan pelatihan yang sama untuk keempat model");
 card(s, M, 2.1, 12.05, 4.6);
 s.addTable([
   [hdr("Komponen"), hdr("Pengaturan")],
@@ -588,7 +586,7 @@ s.addTable([
 s.addNotes("Slide ini cadangan kalau ditanya pengaturan pelatihan. Semua model memakai lima pembagian data yang sama. Bobot kelas memakai akar supaya bot tetap diperhatikan tanpa membuat skor menumpuk di dekat satu. Ambang dipilih di data validasi, bukan di data uji. Hiperparameter tidak kami cari secara menyeluruh, jadi ini termasuk keterbatasan.");
 
 // LAMPIRAN B: CATATAN METODOLOGI
-s = slide("LIGHT_B", "Lampiran", two("Lampiran: ", "Catatan Metodologi"), "Hal yang sering ditanyakan dan jawabannya");
+s = slide("LIGHT_B", "Lampiran", two("Lampiran: ", "Label, Data, dan Homophily"), "Rincian yang tidak muat di slide utama");
 [["check", "Label", ["Flag bot dari EventStreams + nama akun: Bot sebagai kata atau akhiran, BOT, atau bot sebagai kata terpisah.", "Satu aturan untuk semua akun terdaftar; nama tidak pernah jadi fitur.", "Akun IP dan akun sementara tidak diberi label."]],
  ["diagram", "Transduktif", ["Seluruh graf dipakai saat message passing, label hanya dari data latih.", "Z-score dari fitur semua node, bukan dari label.", "Uji temporal memakai normalisasi snapshot A."]],
  ["calc", "Homophily", ["Ukuran per kelas: porsi tetangga yang bot, untuk bot dan untuk manusia.", "Edge homophily biasa menyesatkan karena 99% akun manusia.", "Bot ber-degree besar muncul di lingkungan banyak manusia."]],

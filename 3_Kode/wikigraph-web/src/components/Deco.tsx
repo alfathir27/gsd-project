@@ -1,6 +1,6 @@
 import clsx from "clsx";
 
-/** Soft blue corner blobs, the background motif of the deck's content slides. */
+/** Bentuk biru di pojok sebagai latar halaman. */
 export function Blobs({ variant = "a" }: { variant?: "a" | "b" }) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -20,7 +20,7 @@ export function Blobs({ variant = "a" }: { variant?: "a" | "b" }) {
   );
 }
 
-/** Two-tone title with the blue rule, as on every deck slide. */
+/** Judul dua warna dengan garis biru di kiri. */
 export function PageTitle({ first, accent, rest, sub, as = "h1" }: { first: string; accent: string; rest?: string; sub?: string; as?: "h1" | "h2" }) {
   const T = as;
   return (

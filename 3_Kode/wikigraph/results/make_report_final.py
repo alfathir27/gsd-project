@@ -188,8 +188,8 @@ block(
     "Wikipedia dan proyek Wikimedia lain, seperti Wikidata dan Wikimedia Commons, disunting jutaan orang setiap bulan. Sebagian "
     "suntingan itu dikerjakan bot, yaitu akun yang menyunting secara otomatis lewat program. Zheng dkk. mencatat sekitar 10% aktivitas "
     "di Wikipedia bahasa Inggris dikerjakan bot, dan pada bagian tertentu seperti Wikidata porsinya bisa mencapai 88% [1]. Bot membantu pekerjaan rutin seperti memperbaiki tautan, tetapi bot juga bisa "
-    "saling membatalkan suntingan [2] dan membuat analisis perilaku kontributor serta sistem moderasi otomatis seperti ORES kurang "
-    "akurat [3].",
+    "saling membatalkan suntingan [2], dan statistik kontributor ikut tercampur bila suntingan bot tidak dipisahkan. Wikimedia sendiri "
+    "memakai model otomatis seperti ORES untuk menilai suntingan [3].",
     "Wikimedia punya tanda resmi untuk bot yang disebut flag bot. Tanda ini tidak selalu dipakai. Ada bot anti-vandalisme yang sengaja "
     "berjalan tanpa flag, dan ada manusia yang memakai alat bantu sampai suntingannya terlihat seperti bot. Penelitian deteksi bot di "
     "media sosial menemukan bahwa ciri satu akun saja mudah disamarkan, sehingga peneliti mulai memakai graf, yaitu cara membaca data "
@@ -207,34 +207,17 @@ block(
     "hasilnya ditampilkan di dashboard web.",
 )
 h2("Istilah yang Dipakai")
-block("Berikut istilah yang sering muncul di laporan ini beserta artinya. Setiap istilah juga dijelaskan lagi saat pertama dipakai.")
+block("Istilah umum graf dan machine learning dijelaskan saat pertama dipakai. Berikut istilah yang artinya khusus di proyek ini.")
 for term, meaning in [
-    ("Bot dan flag bot", "Bot adalah akun yang menyunting otomatis lewat program. Flag bot adalah tanda resmi Wikimedia untuk akun bot, tetapi tidak semua bot memakainya."),
-    ("EventStreams", "Layanan Wikimedia yang mengirim setiap suntingan saat itu juga, sekitar 20 suntingan per detik."),
-    ("Snapshot", "Potongan data pada rentang waktu tertentu. Snapshot A dipakai untuk melatih model, snapshot B untuk menguji."),
-    ("Graf, node, edge", "Graf adalah kumpulan titik (node) yang dihubungkan garis (edge)."),
-    ("Graf heterogen", "Graf yang punya lebih dari satu jenis node atau edge."),
-    ("Graf bipartit", "Graf yang node-nya terbagi dua kelompok, dan garis hanya menghubungkan kelompok yang berbeda."),
-    ("Neo4j dan Cypher", "Neo4j adalah basis data khusus untuk graf. Cypher adalah bahasa query-nya, mirip SQL untuk tabel."),
-    ("Degree", "Banyaknya garis yang menempel pada sebuah node. Degree editor berarti berapa halaman berbeda yang ia sunting."),
-    ("Density", "Perbandingan jumlah garis yang ada dengan jumlah garis yang mungkin ada. Makin kecil, makin jarang grafnya."),
-    ("Komponen terhubung", "Bagian graf yang semua node-nya bisa saling dicapai lewat garis."),
-    ("Tetangga dan graf co-edit", "Dua editor bertetangga bila pernah menyunting halaman yang sama. Graf co-edit hanya berisi editor, dengan garis antar-editor yang menyunting halaman yang sama."),
-    ("Homophily", "Kecenderungan node terhubung dengan node yang mirip. Kebalikannya disebut heterofili."),
-    ("PageRank", "Skor kepentingan node. Node dianggap penting bila terhubung dengan banyak node, terutama node yang juga penting."),
-    ("Komunitas dan modularity", "Komunitas adalah kelompok node yang saling terhubung rapat. Modularity (Q) bernilai 0 sampai 1 dan menilai seberapa jelas pembagian komunitasnya."),
-    ("Louvain dan Leiden", "Dua algoritma pencari komunitas. Leiden adalah perbaikan Louvain yang menjamin setiap komunitas tetap tersambung."),
-    ("Fitur dan label", "Fitur adalah ciri akun dalam bentuk angka. Label adalah jawaban yang benar (bot atau manusia) untuk melatih dan menilai model."),
-    ("GNN dan message passing", "GNN (Graph Neural Network) adalah model yang menebak label sebuah node sambil melihat node di sekitarnya. Caranya disebut message passing: setiap node mengumpulkan informasi dari tetangganya."),
-    ("MLP", "Model pembanding yang hanya melihat fitur akun itu sendiri, tanpa melihat graf."),
-    ("SIGN, GraphSAGE, GAT", "Tiga jenis GNN. SIGN merata-ratakan informasi tetangga sekali di awal, GraphSAGE belajar cara merangkum tetangga, dan GAT memberi bobot berbeda untuk setiap tetangga."),
-    ("Data latih, validasi, uji", "Data dibagi 70% untuk melatih, 15% untuk memilih pengaturan, dan 15% untuk menilai hasil akhir."),
-    ("Ambang", "Batas skor untuk memutuskan bot. Akun dengan skor di atas ambang dianggap bot."),
-    ("Precision, recall, F1", "Precision: dari akun yang ditebak bot, berapa persen yang benar bot. Recall: dari semua bot, berapa persen yang ditemukan. F1 menggabungkan keduanya dalam satu angka 0 sampai 1."),
-    ("ROC-AUC", "Peluang model memberi skor lebih tinggi pada bot daripada manusia yang dipilih acak. Nilai 0,5 sama dengan menebak asal, 1 berarti sempurna."),
-    ("PR-AUC", "Ukuran seberapa baik model menemukan bot tanpa banyak salah tuduh, cocok saat bot sangat sedikit. Menebak asal hanya mendapat sekitar 0,01, model sempurna mendapat 1."),
-    ("Simpangan baku (±)", "Seberapa jauh hasil berubah antar-pembagian data. Makin kecil, makin stabil."),
-    ("Uji temporal", "Menguji model pada data dari waktu yang lebih baru tanpa melatihnya lagi."),
+    ("Flag bot", "Tanda resmi Wikimedia untuk akun bot. Tidak semua bot memakainya."),
+    ("EventStreams", "Layanan Wikimedia yang mengirim setiap suntingan saat terjadi, sekitar 20 suntingan per detik."),
+    ("Snapshot A dan B", "Snapshot A (29 November - 1 Desember 2026) dipakai untuk melatih model, snapshot B (12 - 14 Desember 2026) untuk uji temporal."),
+    ("Co-editor dan graf co-edit", "Dua editor adalah co-editor bila pernah menyunting halaman yang sama. Graf co-edit hanya berisi editor, dengan garis antar-co-editor."),
+    ("Homophily per kelas", "Porsi tetangga yang bot, dihitung terpisah untuk editor bot dan editor manusia."),
+    ("Manusia aktif", "Akun manusia dengan lebih dari 200 suntingan. Dipakai untuk melihat seberapa sering model salah menuduh manusia."),
+    ("PR-AUC", "Ukuran seberapa baik model menemukan bot tanpa banyak salah tuduh, cocok saat bot sangat sedikit. Menebak asal hanya mendapat sekitar 0,01."),
+    ("Ambang", "Batas skor P(bot) untuk menyebut sebuah akun bot. Dipilih dari F1 tertinggi di data validasi."),
+    ("Uji temporal", "Model dari snapshot A dipakai menilai snapshot B tanpa dilatih lagi."),
 ]:
     kv(term, meaning)
 
@@ -279,8 +262,7 @@ block(
     f"{n(AN['counts']['edges'])} edge EDITED. Semua statistik struktur graf di bab 4 dihitung pada keadaan ini.",
     f"Model dilatih lebih awal, yaitu pada keadaan database {jam(D['trained_at'])}, ketika collector masih berjalan. Saat itu graf berisi "
     f"{n(D['editors'])} editor ({n(D['labeled'])} akun terdaftar dengan {n(D['bots'])} bot), {n(D['pages'])} halaman, dan "
-    f"{n(D['edges'])} edge EDITED. Jadi selisih jumlah node antara bagian ini dan hasil klasifikasi berasal dari waktu pengambilan, "
-    f"bukan dari pembatasan tetangga. Ada editor yang menyunting ratusan ribu halaman, jadi saat menyusun graf model kami membatasi "
+    f"{n(D['edges'])} edge EDITED. Ada editor yang menyunting ratusan ribu halaman, jadi saat menyusun graf model kami membatasi "
     f"pesan yang diterima setiap editor ke 30 halaman terakhir yang ia sunting dan pesan yang diterima setiap halaman ke 10 editor "
     f"terbarunya. Pembatasan ini hanya mengurangi edge yang dipakai message passing, sedangkan semua node tetap ada. Separuh manusia "
     f"hanya menyunting 2 halaman atau kurang, jadi batas ini terutama memotong akun yang sangat aktif. Batasan yang sama dipakai saat "
@@ -344,7 +326,7 @@ block(
     ], [3.6, 12.4]),
     "Pelatihan bersifat transduktif, cara yang umum untuk klasifikasi node [8]. Seluruh graf, termasuk node data validasi dan uji, "
     "dipakai saat message passing, tetapi label hanya diambil dari node data latih. Normalisasi z-score juga dihitung dari fitur "
-    "seluruh node. Ini tidak membocorkan label, karena fitur dihitung dari perilaku menyunting, bukan dari status bot. Uji temporal "
+    "seluruh node; fitur ini hanya berisi perilaku menyunting, tidak memuat status bot. Uji temporal "
     "pada snapshot B memakai normalisasi dari snapshot A, sehingga tidak ada informasi snapshot B yang dipakai saat pelatihan.",
 )
 
@@ -403,7 +385,7 @@ block(
     f"kami membuat graf co-edit: dua editor dihubungkan bila pernah menyunting halaman yang sama (dibatasi 10 editor terbaru per "
     f"halaman). Bobot edge adalah jumlah halaman yang disunting bersama, yaitu isi matriks B kali B transpos. Editor tanpa co-editor "
     f"tidak dimasukkan. Graf ini berisi {n(H['coedit']['nodes'])} editor dan {n(H['coedit']['edges'])} edge. Kejelasan pembagian komunitas diukur "
-    f"dengan modularity Q [17], angka 0 sampai 1 yang biasanya sudah dianggap jelas bila di atas 0,3. Kami membandingkan dua algoritma "
+    f"dengan modularity Q [17], nilainya paling besar 1 dan biasanya sudah dianggap jelas bila di atas 0,3. Kami membandingkan dua algoritma "
     f"pencari komunitas, Louvain [18] dan Leiden [19]. Leiden adalah perbaikan Louvain yang menjamin setiap komunitas tetap tersambung.",
     ("table", ["Metode", "Modularity Q", "Jumlah komunitas", "Komunitas terbesar", "Komunitas ≥ 5 editor", "Komunitas mayoritas bot"],
      [[x["method"], f3(x["modularity"]), n(x["communities"]), n(x["largest"]), n(x["size_ge5"]), n(x["bot_majority_communities"])] for x in (lv, ld)],
@@ -431,7 +413,7 @@ block(
     f"GraphSAGE mendapat PR-AUC dan F1 tertinggi ({ms('sage', 'pr_auc')} dan {ms('sage', 'f1')}), diikuti SIGN dan MLP. Selisih "
     f"GraphSAGE dengan MLP sekitar 0,017, masih lebih kecil daripada simpangan bakunya. Bila dibandingkan per pembagian data, GraphSAGE "
     f"mendapat PR-AUC tertinggi pada {wins['sage']} dari 5 pembagian, MLP juga {wins['mlp']} kali, dan SIGN {wins['sign']} kali. Jadi "
-    f"GraphSAGE unggul secara rata-rata, tetapi keunggulannya atas MLP belum bisa disebut pasti. Informasi graf membantu, tetapi kecil. "
+    f"GraphSAGE unggul secara rata-rata, tetapi keunggulannya atas MLP belum bisa disebut pasti. Graf memang membantu, tetapi pengaruhnya kecil. "
     f"GAT paling rendah. Kemampuan GAT memberi bobot berbeda untuk tiap tetangga tidak banyak berguna ketika tetangga bot dan "
     f"manusia mirip, dan keterbatasan memori GPU membuat kami harus memakai ukuran model GAT yang lebih kecil. GraphSAGE juga sedikit "
     f"lebih sering salah menuduh manusia yang sangat aktif ({pc(M['models']['sage']['busy_human_fpr_mean'])}), karena manusia yang sering "
@@ -449,7 +431,7 @@ block(
      [2.5, 2.8, 2.7, 2.6, 2.6, 2.6]),
     ("fig", "results/fig/temporal.png", 14, "Gambar 6. PR-AUC pada snapshot A dan snapshot B"),
     f"Pada semua akun terdaftar, PR-AUC GraphSAGE {f3(sg['semua']['pr_auc'])}, hampir sama dengan hasil awal. Angka ini terbantu akun "
-    f"lama, yang sebagian sudah dilihat model saat pelatihan (PR-AUC akun lama {f3(sg['lama']['pr_auc'])}). Ukuran yang paling jujur "
+    f"lama, yang sebagian sudah dilihat model saat pelatihan (PR-AUC akun lama {f3(sg['lama']['pr_auc'])}). Ukuran yang lebih adil "
     f"adalah akun baru, karena model belum pernah melihatnya. Di sana PR-AUC turun ke sekitar 0,3. Angka ini masih sekitar seratus kali "
     f"lebih baik daripada menebak asal (sekitar {f3(base_new)}), dan ROC-AUC tetap di atas 0,9. Pada akun "
     f"baru, SIGN ({f3(T['models']['sign']['baru']['pr_auc'])}) dan GraphSAGE ({f3(sg['baru']['pr_auc'])}) lebih baik daripada MLP "
@@ -460,12 +442,14 @@ h2("Dashboard Realtime")
 block(
     "Dashboard dibuat dengan Next.js, kerangka kerja untuk membuat situs web, dan disimpan sebagai halaman statis sehingga bisa dihosting "
     "gratis. Browser pengunjung tersambung langsung ke EventStreams, lalu menggambar graf editor, halaman, dan wiki yang terus bertambah setiap ada "
-    "suntingan baru (Gambar 7). Bot ditandai oranye, baik dari flag resmi maupun dari skor P(bot) GraphSAGE. P(bot) adalah skor 0 sampai "
+    "suntingan baru (Gambar 7). Jenis node yang digambar (Editor, Page, Wiki) bisa dipilih lewat ceklis, dan tebal garis EDITED "
+    "mengikuti jumlah suntingan. Titik dan garis bisa diklik untuk melihat atributnya, misalnya count, bytes, dan waktu suntingan "
+    "pertama serta terakhir pada edge EDITED. Bot ditandai oranye, baik dari flag resmi maupun dari skor P(bot) GraphSAGE. P(bot) adalah skor 0 sampai "
     "1, makin besar makin mungkin bot. Dashboard juga menampilkan jumlah suntingan per menit, halaman yang disunting paling banyak orang "
-    f"berbeda, pencarian akun dengan skor untuk {n(75934)} akun dari snapshot A dan B, serta halaman Analisis yang berisi hasil di laporan "
-    "ini. Nama editor manusia pada contoh subgraf disamarkan.",
-    "Kata realtime di proyek ini berlaku untuk dua bagian: pengambilan data (collector menulis ke Neo4j beberapa detik setelah suntingan "
-    "terjadi) dan tampilan graf di dashboard. Skor P(bot) di dashboard publik dihitung per snapshot, karena hosting gratis tidak bisa "
+    f"berbeda, pencarian akun dengan skor untuk {n(75934)} akun dari snapshot A dan B, penjelasan 35 fitur yang dipakai model, serta halaman Analisis yang "
+    "berisi hasil di laporan ini. Nama editor manusia pada contoh subgraf disamarkan.",
+    "Pengambilan data (collector menulis ke Neo4j beberapa detik setelah suntingan terjadi) dan graf di dashboard berjalan realtime. "
+    "Skor P(bot) di dashboard publik dihitung per snapshot, karena hosting gratis tidak bisa "
     "menjalankan PyTorch. Kode juga menyediakan penilaian langsung (scorer.py): untuk akun yang ditanyakan, subgraf 2 langkah di "
     "sekitarnya diambil dari Neo4j dengan batas yang sama, lalu dinilai oleh model. Cara ini hanya bisa dipakai bila Neo4j dan model "
     "berjalan di komputer yang sama, seperti pada versi awal dashboard.",
@@ -531,6 +515,8 @@ refs += [
     'Wikipedia contributors, "Wikipedia:Bot policy," Wikipedia, The Free Encyclopedia. [Online]. Available: https://en.wikipedia.org/wiki/Wikipedia:Bot_policy (accessed Dec. 16, 2026).',
 ]
 refs = [r.replace("(accessed Dec. 1, 2026)", "(accessed Dec. 16, 2026)") for r in refs]
+refs = [r.replace("A. Negro and J. Webber, Graph-Powered", "A. Negro, Graph-Powered")
+        .replace("wiki/EventPlatform/EventStreamsHTTPService", "wiki/Event_Platform/EventStreams_HTTP_Service") for r in refs]
 for i, r in enumerate(refs, 1):
     p = copy.deepcopy(proto); set_text(p, f"[{i}]\t{r}"); tc.append(p)
 tc.remove(proto)

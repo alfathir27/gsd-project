@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { wikiInfo } from "@/lib/wiki";
 
 const STREAM_URL = "https://stream.wikimedia.org/v2/stream/recentchange";
 
@@ -17,6 +18,8 @@ export type Edit = {
   ts: number;
   delta: number;
   isNew: boolean;
+  minor: boolean;
+  ns: number;
 };
 
 export type GNode = {
@@ -28,10 +31,28 @@ export type GNode = {
   anon?: boolean;
   degree: number;
   born: number;
+  edits?: number;
+  editors?: number;
+  pages?: number;
+  ns?: number;
+  url?: string;
   x?: number;
   y?: number;
 };
-export type GLink = { source: string | GNode; target: string | GNode; key: string; kind?: "edited" | "in_wiki" };
+export type GLink = {
+  source: string | GNode;
+  target: string | GNode;
+  key: string;
+  kind?: "edited" | "in_wiki";
+  count?: number;
+  bytes?: number;
+  minor?: number;
+  created?: number;
+  first?: number;
+  last?: number;
+};
+
+export const nodeId = (x: string | GNode) => (typeof x === "string" ? x : x.id);
 
 export type MinuteBucket = { t: number; human: number; bot: number };
 
@@ -101,6 +122,7 @@ export function useWikiStream({ windowSize, scope, paused }: { windowSize: numbe
           id: seq++, user, bot: Boolean(e.bot), anon: IP_RE.test(user) || user.startsWith("~"),
           wiki: String(e.wiki), title: String(e.title), url: String(e.title_url ?? ""),
           ts: Number(e.timestamp) || Date.now() / 1000, delta: (len.new ?? 0) - (len.old ?? 0), isNew: e.type === "new",
+          minor: Boolean(e.minor), ns: Number(e.namespace ?? 0),
         };
         total.current += 1;
         arrivals.current.push(Date.now());
@@ -143,22 +165,41 @@ export function useWikiStream({ windowSize, scope, paused }: { windowSize: numbe
       const win = edits.current;
       const keep = new Map<string, GNode>();
       const links = new Map<string, GLink>();
+      const touch = (id: string, make: () => GNode) => {
+        let n = keep.get(id);
+        if (!n) {
+          n = nodes.current.get(id) ?? make();
+          n.edits = 0;
+          keep.set(id, n);
+        }
+        n.edits = (n.edits ?? 0) + 1;
+        return n;
+      };
       for (const ed of win) {
         const eid = "u:" + ed.user, pid = "p:" + ed.wiki + "|" + ed.title, wid = "w:" + ed.wiki;
-        const en = keep.get(eid) ?? nodes.current.get(eid) ?? { id: eid, kind: "editor", label: ed.user, degree: 0, born: now };
+        const en = touch(eid, () => ({ id: eid, kind: "editor", label: ed.user, degree: 0, born: now }));
         en.flagBot = (en.flagBot ?? false) || ed.bot; en.anon = ed.anon;
-        const pn = keep.get(pid) ?? nodes.current.get(pid) ?? { id: pid, kind: "page", label: ed.title, wiki: ed.wiki, degree: 0, born: now };
-        const wn = keep.get(wid) ?? nodes.current.get(wid) ?? { id: wid, kind: "wiki", label: ed.wiki, degree: 0, born: now };
-        keep.set(eid, en); keep.set(pid, pn); keep.set(wid, wn);
+        const pn = touch(pid, () => ({ id: pid, kind: "page", label: ed.title, wiki: ed.wiki, degree: 0, born: now }));
+        pn.ns = ed.ns; pn.url = ed.url;
+        touch(wid, () => ({ id: wid, kind: "wiki", label: wikiInfo(ed.wiki).short, wiki: ed.wiki, degree: 0, born: now }));
         const lk = eid + ">" + pid;
-        if (!links.has(lk)) links.set(lk, { source: eid, target: pid, key: lk, kind: "edited" });
+        const l = links.get(lk) ?? { source: eid, target: pid, key: lk, kind: "edited", count: 0, bytes: 0, minor: 0, created: 0, first: ed.ts, last: ed.ts };
+        l.count! += 1;
+        l.bytes! += ed.delta;
+        l.minor! += ed.minor ? 1 : 0;
+        l.created! += ed.isNew ? 1 : 0;
+        l.first = Math.min(l.first!, ed.ts);
+        l.last = Math.max(l.last!, ed.ts);
+        links.set(lk, l);
         const wk = pid + ">" + wid;
         if (!links.has(wk)) links.set(wk, { source: pid, target: wid, key: wk, kind: "in_wiki" });
       }
-      for (const n of keep.values()) n.degree = 0;
+      for (const n of keep.values()) { n.degree = 0; n.editors = 0; n.pages = 0; }
       for (const l of links.values()) {
-        keep.get(l.source as string)!.degree += 1;
-        keep.get(l.target as string)!.degree += 1;
+        const s = keep.get(l.source as string)!, t = keep.get(l.target as string)!;
+        s.degree += 1;
+        t.degree += 1;
+        if (l.kind === "edited") { s.pages! += 1; t.editors! += 1; } else { t.pages! += 1; }
       }
       nodes.current = keep;
       const horizon = now / 1000 - 600;

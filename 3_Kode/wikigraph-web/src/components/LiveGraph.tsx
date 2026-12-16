@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { forceX, forceY } from "d3-force";
 import type { GLink, GNode } from "@/lib/stream";
+import { wikiInfo } from "@/lib/wiki";
 import { type Scores, verdict, VERDICT_COLOR } from "@/lib/scores";
 
 // the canvas library touches `window`, so it must only load in the browser
@@ -15,7 +16,19 @@ type Props = {
   background?: string;
   labelAll?: boolean;
   colorOf?: (n: GNode) => string;
+  showWeight?: boolean;
+  showCounts?: boolean;
+  selectedId?: string | null;
+  onInspect?: (sel: { type: "node" | "link"; id: string }) => void;
 };
+
+const clock = (ts?: number) => (ts ? new Date(ts * 1000).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "-");
+
+function linkTooltip(l: GLink) {
+  if (l.kind === "in_wiki") return "IN_WIKI: halaman ini milik wiki tersebut";
+  const b = l.bytes ?? 0;
+  return `EDITED | disunting ${l.count} kali | perubahan ${b > 0 ? "+" : ""}${b} byte | minor ${l.minor} | terakhir ${clock(l.last)}`;
+}
 
 function nodeColor(n: GNode, scores: Scores | null, dark: boolean) {
   if (n.kind === "wiki") return dark ? "#e2e8f0" : "#1e3a8a";
@@ -23,7 +36,7 @@ function nodeColor(n: GNode, scores: Scores | null, dark: boolean) {
   return VERDICT_COLOR[verdict(n.label, !!n.flagBot, !!n.anon, scores).v];
 }
 
-export default function LiveGraph({ graph, scores, height, onSelect, background = "rgba(0,0,0,0)", labelAll = false, colorOf }: Props) {
+export default function LiveGraph({ graph, scores, height, onSelect, background = "rgba(0,0,0,0)", labelAll = false, colorOf, showWeight = false, showCounts = false, selectedId = null, onInspect }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(800);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -83,15 +96,42 @@ export default function LiveGraph({ graph, scores, height, onSelect, background 
           if (dark) return wikiLink ? "rgba(226,232,240,0.12)" : "rgba(191,219,254,0.28)";
           return wikiLink ? "rgba(30,58,138,0.25)" : "rgba(71,85,105,0.3)";
         }}
-        linkWidth={1}
+        linkWidth={(l: object) => {
+          const g = l as GLink;
+          const w = showWeight && g.kind === "edited" ? 0.8 + Math.log2(g.count ?? 1) * 0.9 : 1;
+          return g.key === selectedId ? w + 2 : Math.min(w, 4.5);
+        }}
+        linkLabel={(l: object) => linkTooltip(l as GLink)}
+        onLinkClick={(l: object) => onInspect?.({ type: "link", id: (l as GLink).key })}
+        linkCanvasObjectMode={() => (showCounts ? "after" : undefined)}
+        linkCanvasObject={(l: object, ctx: CanvasRenderingContext2D, scale: number) => {
+          const g = l as GLink;
+          if (g.kind !== "edited" || !g.count) return;
+          if (g.count < 2 && scale < 2.2) return;
+          const s = g.source as GNode, t = g.target as GNode;
+          if (typeof s !== "object" || typeof t !== "object") return;
+          const x = ((s.x ?? 0) + (t.x ?? 0)) / 2, y = ((s.y ?? 0) + (t.y ?? 0)) / 2;
+          const text = `${g.count}x`;
+          ctx.font = `700 ${9 / scale}px "Plus Jakarta Sans", sans-serif`;
+          const w = ctx.measureText(text).width + 4 / scale;
+          ctx.fillStyle = dark ? "rgba(15,30,80,0.85)" : "rgba(255,255,255,0.9)";
+          ctx.fillRect(x - w / 2, y - 6 / scale, w, 12 / scale);
+          ctx.fillStyle = dark ? "#fde68a" : "#b45309";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(text, x, y);
+          ctx.textBaseline = "alphabetic";
+        }}
         linkLineDash={(l: object) => ((l as GLink).kind === "in_wiki" ? [3, 3] : null)}
         nodeLabel={(n: object) => {
           const g = n as GNode;
-          if (g.kind === "wiki") return `Wiki: ${g.label} (${g.degree} halaman)`;
-          return g.kind === "page" ? `${g.wiki}: ${g.label}` : g.label;
+          if (g.kind === "wiki") return `Wiki: ${wikiInfo(g.wiki ?? g.label).full} | ${g.pages ?? g.degree} halaman di graf`;
+          if (g.kind === "page") return g.wiki ? `Halaman: ${g.label} | ${wikiInfo(g.wiki).full} | ${g.editors ?? 0} editor` : `Halaman: ${g.label}`;
+          return g.edits ? `Editor: ${g.label} | ${g.edits} suntingan di graf` : g.label;
         }}
         onNodeClick={(n: object) => {
           const g = n as GNode;
+          onInspect?.({ type: "node", id: g.id });
           if (g.kind === "editor" && !g.anon) onSelect?.(g.label);
         }}
         nodeCanvasObject={(n: object, ctx: CanvasRenderingContext2D, scale: number) => {
@@ -126,7 +166,14 @@ export default function LiveGraph({ graph, scores, height, onSelect, background 
             ctx.arc(x, y, r, 0, 2 * Math.PI);
             ctx.fill();
           }
-          const showLabel = g.kind === "wiki" || (labelAll ? g.kind === "editor" || g.degree > 3 : g.kind === "editor" && (g.degree >= 4 || g.flagBot) && scale > 1.4);
+          if (g.id === selectedId) {
+            ctx.beginPath();
+            ctx.arc(x, y, r * 1.9 + 2 / scale, 0, 2 * Math.PI);
+            ctx.strokeStyle = "#fde68a";
+            ctx.lineWidth = 2 / scale;
+            ctx.stroke();
+          }
+          const showLabel = g.kind !== "wiki" && (labelAll ? g.kind === "editor" || g.degree > 3 : g.kind === "editor" && (g.degree >= 4 || g.flagBot) && scale > 1.4);
           if (showLabel) {
             ctx.font = `600 ${11 / scale}px "Plus Jakarta Sans", sans-serif`;
             ctx.fillStyle = dark ? "rgba(230,238,255,0.85)" : "#0e1a3a";
